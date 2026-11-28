@@ -62,3 +62,18 @@
 
 ## 8. Rollback Steps
 *(Documented in Phase 9 after first Vercel deployment)*
+
+---
+
+## 9. Security Self-Review (Phase 7 — 2026-11-28)
+- [x] No secrets in working tree or Git history (`.env.local` ignored, `grep` clean)
+- [x] No `NEXT_PUBLIC_` secrets; built `.next/static` bundle contains no key
+- [x] `/api/analyze` validates MIME type, magic-number bytes, and 3 MB size; spoofed files rejected with `400`
+- [x] Model output validated by Zod (`lib/schema.ts`), retried once, failures mapped to typed errors
+- [x] No `dangerouslySetInnerHTML`; all model text rendered as plain text
+- [x] All generated search links URL-encoded (`lib/mapLinks.ts`)
+- [x] Best-effort rate limit (`10 req/min` per IP; note: Vercel serverless instances do not share memory, so `SERVICE_PAUSED=true` is the real kill switch) and `SERVICE_PAUSED=true` (`503`) both tested on production build
+- [x] Logs contain only route, status, error code, and `durationMs` (no images, keys, or user text)
+- [x] Security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `Content-Security-Policy`) verified on `next start`
+- [x] `npm audit` clean (`0` vulnerabilities)
+- [x] Privacy notice (matching Gemini free-tier data terms) and `"AI can be wrong. Check local rules."` visible on screen

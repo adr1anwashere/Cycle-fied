@@ -417,8 +417,8 @@ export function PhotoPicker() {
       </div>
 
       <p className="relative z-10 mt-6 rounded-2xl bg-white/75 px-3 py-2 text-[12px] leading-[1.4] text-[var(--ink-muted)]">
-        Do not upload faces or personal information. Photos are processed by an
-        AI service and not stored by Cyclefied.
+        Do not upload faces or personal information. Photos are sent to Google
+        Gemini (free tier) for analysis and are not stored by Cyclefied.
       </p>
 
       <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] w-full" />

@@ -3,6 +3,7 @@ import { getServerEnv } from "@/lib/env";
 import { ApiError, mapErrorToResponse } from "@/lib/errors";
 import { analyzeImage } from "@/lib/gemini";
 import { validateImageUpload } from "@/lib/imageValidation";
+import { analyzeRateLimiter, getClientIp } from "@/lib/rateLimit";
 
 export async function POST(request: Request): Promise<NextResponse> {
   const startedAt = Date.now();
@@ -11,6 +12,11 @@ export async function POST(request: Request): Promise<NextResponse> {
     const { servicePaused } = getServerEnv();
     if (servicePaused) {
       throw new ApiError("SERVICE_PAUSED");
+    }
+
+    const clientIp = getClientIp(request);
+    if (!analyzeRateLimiter.check(clientIp).allowed) {
+      throw new ApiError("RATE_LIMITED");
     }
 
     let formData: FormData;

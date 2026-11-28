@@ -1,8 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { AnalyzeResult } from "@/lib/schema";
+import { CameraIcon, LogoMark } from "@/components/Icons";
+import { HillsIllustration } from "@/components/Illustrations";
+import { NotRecognizedView } from "@/components/NotRecognizedView";
+import { ResultCard } from "@/components/ResultCard";
+import { OUTCOME_META } from "@/lib/outcomes";
 import { resizeImageForUpload, type ResizedImageResult } from "@/lib/resizeImage";
+import { RECOMMENDATIONS, type AnalyzeResult } from "@/lib/schema";
 
 const CLIENT_REQUEST_TIMEOUT_MS = 30_000;
 
@@ -44,7 +49,6 @@ export function PhotoPicker() {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    // Show immediate feedback while resizing large phone photos.
     setState({ status: "preparing" });
 
     try {
@@ -74,7 +78,6 @@ export function PhotoPicker() {
       controller.abort();
     }, CLIENT_REQUEST_TIMEOUT_MS);
 
-    // Immediate feedback within 100 ms of submit.
     setState({ status: "loading", image });
 
     try {
@@ -130,7 +133,6 @@ export function PhotoPicker() {
             message: "That took too long. Please try again.",
           });
         } else {
-          // User cancelled manually: return cleanly to preview.
           setState({ status: "preview", image });
         }
         return;
@@ -159,167 +161,224 @@ export function PhotoPicker() {
     setState({ status: "idle" });
   }
 
+  const fileInput = (
+    <input
+      id={inputId}
+      type="file"
+      accept="image/*"
+      onChange={handleFileChange}
+      className="sr-only"
+    />
+  );
+
+  const liveRegion = (
+    <div aria-live="polite" className="sr-only">
+      {state.status === "preparing" && "Preparing your photo."}
+      {state.status === "loading" && "Looking at your item."}
+      {state.status === "success" &&
+        `Recommendation ready: ${OUTCOME_META[state.result.recommendation].label} for ${state.result.item}.`}
+      {state.status === "unrecognized" && state.message}
+      {state.status === "error" && state.message}
+    </div>
+  );
+
+  if (state.status === "success") {
+    return (
+      <>
+        {fileInput}
+        {liveRegion}
+        <ResultCard
+          result={state.result}
+          previewUrl={state.image.previewUrl}
+          onReset={handleReset}
+        />
+      </>
+    );
+  }
+
+  if (state.status === "unrecognized") {
+    return (
+      <>
+        {fileInput}
+        {liveRegion}
+        <NotRecognizedView onRetry={handleReset} onReset={handleReset} />
+      </>
+    );
+  }
+
   const previewImage = "image" in state ? state.image : null;
 
   return (
-    <div className="flex flex-col gap-5">
-      <input
-        id={inputId}
-        type="file"
-        accept="image/*"
-        onChange={handleFileChange}
-        className="sr-only"
-      />
+    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)] px-7 py-6">
+      {fileInput}
+      {liveRegion}
 
-      <div aria-live="polite" className="sr-only">
-        {state.status === "preparing" && "Preparing your photo."}
-        {state.status === "loading" && "Looking at your item."}
-        {state.status === "success" && "Recommendation ready."}
-        {state.status === "unrecognized" && state.message}
-        {state.status === "error" && state.message}
-      </div>
+      <div className="relative z-10 flex flex-col gap-6">
+        <header className="flex items-center justify-between">
+          <div className="flex items-center gap-2 text-[var(--ink)]">
+            <LogoMark className="h-[26px] w-[26px]" />
+            <span className="text-[17px] font-extrabold tracking-tight">
+              Cyclefied
+            </span>
+          </div>
+        </header>
 
-      {previewImage && (
-        <div className="overflow-hidden rounded-[24px] bg-[var(--surface-tint)] shadow-[0_2px_12px_rgba(31,42,90,0.08)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={previewImage.previewUrl}
-            alt="Selected item preview"
-            className="h-56 w-full object-contain bg-[var(--surface)]"
-          />
-          <p className="px-4 py-2 text-xs text-[var(--ink-muted)]">
-            Resized for upload: {previewImage.width} × {previewImage.height} px (
-            {Math.round(previewImage.blob.size / 1024)} KB)
+        <div className="flex flex-col gap-2">
+          <p className="text-sm font-bold text-[var(--ink-muted)]">
+            Wait before you toss
+          </p>
+          <h1 className="text-[46px] font-extrabold leading-[1.02] text-[var(--ink)]">
+            Don&apos;t throw it yet.
+          </h1>
+          <p className="text-[16px] leading-[1.45] text-[var(--ink-muted)]">
+            Snap a photo to see whether to repair, donate, sell, recycle, or
+            toss it.
           </p>
         </div>
-      )}
 
-      {state.status === "idle" && (
-        <label
-          htmlFor={inputId}
-          tabIndex={0}
-          role="button"
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              document.getElementById(inputId)?.click();
-            }
-          }}
-          className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
-        >
-          Take or upload a photo
-        </label>
-      )}
-
-      {state.status === "preparing" && (
-        <div className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-75">
-          Preparing photo...
-        </div>
-      )}
-
-      {state.status === "preview" && (
-        <div className="flex flex-col gap-3">
-          <button
-            type="button"
-            onClick={() => submitImage(state.image)}
-            className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
-          >
-            Check what to do
-          </button>
-          <label
-            htmlFor={inputId}
-            tabIndex={0}
-            role="button"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                document.getElementById(inputId)?.click();
-              }
-            }}
-            className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-[27px] bg-[var(--surface-tint)] px-6 text-[16px] font-bold text-[var(--ink)]"
-          >
-            Choose another photo
-          </label>
-        </div>
-      )}
-
-      {state.status === "loading" && (
-        <div className="flex flex-col gap-3">
-          <button
-            type="button"
-            disabled
-            aria-disabled="true"
-            className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-75"
-          >
-            Looking at your item...
-          </button>
-          <button
-            type="button"
-            onClick={handleCancel}
-            className="flex min-h-[44px] w-full items-center justify-center rounded-[27px] px-6 text-[16px] font-bold text-[var(--ink)]"
-          >
-            Cancel
-          </button>
-        </div>
-      )}
-
-      {state.status === "success" && (
-        <div className="flex flex-col gap-4">
-          <div className="rounded-[20px] bg-[var(--surface-tint)] p-4">
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.06em] text-[var(--brand)]">
-              Phase 3 Raw JSON Output
+        {previewImage && (
+          <div className="overflow-hidden rounded-[24px] bg-[var(--surface)] shadow-[0_2px_12px_rgba(31,42,90,0.08)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={previewImage.previewUrl}
+              alt="Selected item preview"
+              className="h-48 w-full object-contain bg-[var(--surface)]"
+            />
+            <p className="border-t border-[var(--divider)] px-4 py-2 text-xs text-[var(--ink-muted)]">
+              Ready: {previewImage.width} × {previewImage.height} px (
+              {Math.round(previewImage.blob.size / 1024)} KB)
             </p>
-            <pre className="overflow-x-auto whitespace-pre-wrap break-words text-xs text-[var(--ink)]">
-              {JSON.stringify(state.result, null, 2)}
-            </pre>
           </div>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white"
-          >
-            Try another item
-          </button>
-        </div>
-      )}
+        )}
 
-      {(state.status === "unrecognized" || state.status === "error") && (
-        <div className="flex flex-col gap-3">
-          <div className="rounded-[20px] bg-[var(--surface-tint)] p-4 text-[16px] font-semibold text-[var(--ink)]">
-            {state.message}
+        {state.status === "idle" && (
+          <div className="flex flex-col gap-4">
+            <label
+              htmlFor={inputId}
+              tabIndex={0}
+              role="button"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  document.getElementById(inputId)?.click();
+                }
+              }}
+              className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center gap-2 rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
+            >
+              <CameraIcon className="h-[22px] w-[22px]" />
+              <span>Take or upload a photo</span>
+            </label>
+
+            <div className="flex flex-wrap gap-2" aria-label="Possible outcomes">
+              {RECOMMENDATIONS.map((outcome) => (
+                <span
+                  key={outcome}
+                  className="inline-flex h-8 items-center rounded-full bg-white/70 px-3 text-[13px] font-bold text-[var(--ink)]"
+                >
+                  {OUTCOME_META[outcome].label}
+                </span>
+              ))}
+            </div>
           </div>
-          {state.image && (
+        )}
+
+        {state.status === "preparing" && (
+          <div className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-75">
+            Preparing photo...
+          </div>
+        )}
+
+        {state.status === "preview" && (
+          <div className="flex flex-col gap-3">
             <button
               type="button"
-              onClick={() => submitImage(state.image!)}
-              className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white"
+              onClick={() => submitImage(state.image)}
+              className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
             >
-              Try again
+              Check what to do
             </button>
-          )}
-          <label
-            htmlFor={inputId}
-            tabIndex={0}
-            role="button"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                document.getElementById(inputId)?.click();
-              }
-            }}
-            className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-[27px] bg-[var(--surface-tint)] px-6 text-[16px] font-bold text-[var(--ink)]"
-          >
-            Choose another photo
-          </label>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="flex min-h-[44px] w-full items-center justify-center text-[15px] font-bold text-[var(--ink-muted)]"
-          >
-            Start over
-          </button>
-        </div>
-      )}
-    </div>
+            <label
+              htmlFor={inputId}
+              tabIndex={0}
+              role="button"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  document.getElementById(inputId)?.click();
+                }
+              }}
+              className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-[27px] bg-white/90 px-6 text-[16px] font-bold text-[var(--ink)]"
+            >
+              Choose another photo
+            </label>
+          </div>
+        )}
+
+        {state.status === "loading" && (
+          <div className="flex flex-col gap-3">
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-75"
+            >
+              Looking at your item...
+            </button>
+            <button
+              type="button"
+              onClick={handleCancel}
+              className="flex min-h-[44px] w-full items-center justify-center rounded-[27px] bg-white/70 px-6 text-[16px] font-bold text-[var(--ink)]"
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+
+        {state.status === "error" && (
+          <div className="flex flex-col gap-3">
+            <div className="rounded-[20px] bg-white/90 p-4 text-[16px] font-semibold text-[var(--ink)] shadow-[0_2px_12px_rgba(31,42,90,0.08)]">
+              {state.message}
+            </div>
+            {state.image && (
+              <button
+                type="button"
+                onClick={() => submitImage(state.image!)}
+                className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white"
+              >
+                Try again
+              </button>
+            )}
+            <label
+              htmlFor={inputId}
+              tabIndex={0}
+              role="button"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  document.getElementById(inputId)?.click();
+                }
+              }}
+              className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-[27px] bg-white/90 px-6 text-[16px] font-bold text-[var(--ink)]"
+            >
+              Choose another photo
+            </label>
+            <button
+              type="button"
+              onClick={handleReset}
+              className="flex min-h-[44px] w-full items-center justify-center text-[15px] font-bold text-[var(--ink-muted)]"
+            >
+              Start over
+            </button>
+          </div>
+        )}
+      </div>
+
+      <p className="relative z-10 mt-6 rounded-2xl bg-white/75 px-3 py-2 text-[12px] leading-[1.4] text-[var(--ink-muted)]">
+        Do not upload faces or personal information. Photos are processed by an
+        AI service and not stored by Cyclefied.
+      </p>
+
+      <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] w-full" />
+    </section>
   );
 }

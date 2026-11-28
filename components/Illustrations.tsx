@@ -2,31 +2,55 @@ interface IllustrationProps {
   className?: string;
 }
 
+/**
+ * HillsIllustration — wide viewBox (1440×260) so the illustration looks great
+ * at any desktop width. Three smooth rolling hill layers (no triangular trees)
+ * plus a flat dark strip at the bottom for depth.
+ *
+ * preserveAspectRatio="xMidYMax slice" keeps the hills anchored to the bottom
+ * edge and fills the full width at all sizes.
+ */
 export function HillsIllustration({ className = "" }: IllustrationProps) {
   return (
     <svg
-      viewBox="0 0 390 200"
+      viewBox="0 0 1440 260"
       preserveAspectRatio="xMidYMax slice"
       fill="none"
       aria-hidden="true"
       className={className}
     >
+      {/* Back layer — lightest green, broad rolling wave */}
       <path
-        d="M0 78C72 34 150 38 228 74C295 105 344 96 390 68V200H0V78Z"
+        d="M0 110
+           C120 70 260 55 400 80
+           C540 105 660 130 800 120
+           C940 110 1080 75 1220 90
+           C1320 102 1390 115 1440 110
+           L1440 260 L0 260 Z"
         fill="var(--hill-1)"
       />
+      {/* Middle layer — mid green, slightly steeper roll */}
       <path
-        d="M0 112C82 84 166 96 244 128C304 152 350 132 390 108V200H0V112Z"
+        d="M0 155
+           C100 125 230 110 380 135
+           C520 158 650 175 800 165
+           C950 155 1090 128 1240 148
+           C1340 162 1400 170 1440 165
+           L1440 260 L0 260 Z"
         fill="var(--hill-2)"
       />
+      {/* Front layer — darkest green, closest to viewer */}
       <path
-        d="M0 144C96 122 184 146 276 156C330 162 365 148 390 138V200H0V144Z"
+        d="M0 196
+           C90 174 210 162 360 182
+           C500 200 640 215 800 207
+           C960 199 1100 178 1260 194
+           C1360 206 1410 212 1440 208
+           L1440 260 L0 260 Z"
         fill="var(--hill-3)"
       />
-      <path
-        d="M0 176L14 154L28 176L44 150L60 176L78 158L94 176H390V200H0V176Z"
-        fill="var(--forest)"
-      />
+      {/* Flat forest strip at the very bottom — about 28 px tall */}
+      <rect x="0" y="232" width="1440" height="28" fill="var(--forest)" />
     </svg>
   );
 }

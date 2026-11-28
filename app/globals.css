@@ -39,7 +39,21 @@ body {
   outline-offset: 2px;
 }
 
+/* Shimmer sweep for the loading state photo overlay */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .shimmer-sweep {
+    animation: shimmerSweep 1.6s ease-in-out infinite;
+  }
+
   @keyframes counterPulse {
     0% {
       transform: scale(1);

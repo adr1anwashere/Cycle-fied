@@ -490,7 +490,7 @@ One paragraph with:
 | 0 Foundations | [x] | 2026-11-28 | |
 | 1 Scaffold and CI | [x] | 2026-11-28 | phase-1-complete |
 | 2 AI service layer | [x] | 2026-11-28 | phase-2-complete |
-| 3 Capture flow | [ ] | | |
+| 3 Capture flow | [x] | 2026-11-28 | phase-3-complete |
 | 4 Result experience | [ ] | | |
 | 5 Find a place | [ ] | | |
 | 6 Counter | [ ] | | |

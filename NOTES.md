@@ -56,7 +56,7 @@
 ---
 
 ## 7. Error Log
-*(Log any recurring errors, root causes, and fixes here)*
+- **2026-11-28 (Phase 3 — iPhone XS LAN testing):** File picker opened on iPhone XS over `http://192.168.100.119:3000`, but choosing a photo did nothing. **Root cause:** Next.js 16 dev server blocks `/_next/` JS chunks from non-`localhost` origins unless listed in `allowedDevOrigins`. **Fix:** Added `allowedDevOrigins: ["192.168.100.119"]` to `next.config.ts` and ran `npm run dev -- -H 0.0.0.0`. Also used `<label htmlFor={inputId}>` outside a `sr-only` `<input type="file">` so both iOS Safari and Chrome work reliably.
 
 ---
 

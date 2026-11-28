@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #1f2a5a;
+  --ink-muted: #2f3b6b;
+  --brand: #0f7a66;
+  --brand-ring: #0f7a66;
+  --sky: #8fd3f4;
+  --sky-soft: #cfeffa;
+  --mint: #bfe9db;
+  --mint-soft: #ddf3d5;
+  --surface: #ffffff;
+  --surface-tint: #eef8f3;
+  --track: #e3eee8;
+  --divider: #e6efea;
+  --hill-1: #cdefc8;
+  --hill-2: #8fd6a0;
+  --hill-3: #4fa77f;
+  --forest: #1f5c58;
+  --outcome-repair: #0f7a66;
+  --outcome-donate: #1f2a5a;
+  --outcome-sell: #7cc4e8;
+  --outcome-recycle: #9ed99b;
+  --outcome-trash: #9aa8a0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }

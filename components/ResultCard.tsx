@@ -105,7 +105,7 @@ export function ResultCard({
               >
                 <OutcomeIcon outcome={result.recommendation} className="h-7 w-7 md:h-8 md:w-8" />
               </div>
-              <p className="text-[50px] font-extrabold leading-none text-[var(--ink)] md:text-[64px]">
+              <p className="font-display text-[50px] font-extrabold leading-none text-[var(--ink)] md:text-[64px]">
                 {primary.label}
               </p>
             </div>

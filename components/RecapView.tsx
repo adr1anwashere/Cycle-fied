@@ -50,7 +50,7 @@ export function RecapView({
             <span className="text-[12px] font-extrabold uppercase tracking-[0.07em] text-[var(--brand)]">
               Your impact
             </span>
-            <h2 className="text-[28px] font-extrabold leading-[1.12] text-[var(--ink)]">
+            <h2 className="font-display text-[28px] font-extrabold leading-[1.12] text-[var(--ink)]">
               {history.kept} {history.kept === 1 ? "item" : "items"} kept out of
               the trash
             </h2>

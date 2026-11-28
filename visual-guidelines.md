@@ -72,7 +72,15 @@ Define these once as CSS variables (or in the Tailwind theme). Never hard-code a
 
 ### 2.2 Typography
 
-**Font:** Nunito (weights 400, 600, 700, 800), loaded from Google Fonts, with the fallback stack `system-ui, sans-serif`.
+**Pairing:** **Fraunces** for display (`--font-display`, weights 700 and 800, `display: "swap"`, `letter-spacing: -0.01em`), **Nunito** (`--font-nunito`, weights 400, 600, 700, 800) for everything else. Both are loaded via `next/font/google` (never `<link>` tags).
+
+**Elements using Fraunces (`--font-display`):**
+- Home hero headline (*"Don't throw it yet."*)
+- Result outcome word (*Repair*, *Donate*, *Sell*, *Recycle*, *Trash*)
+- Recap headline (*"N items kept out of the trash"*) and donut center number
+- Cyclefied wordmark
+
+All other text stays in Nunito (buttons, chips, body text, labels, item names, the counter circle number, the Not-recognized screen, and error messages).
 
 | Role | Size / line height | Weight |
 |---|---|---|

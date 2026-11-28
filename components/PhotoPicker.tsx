@@ -410,7 +410,7 @@ export function PhotoPicker() {
               className="flex items-center gap-2 text-[var(--ink)]"
             >
               <LogoMark className="h-[26px] w-[26px]" />
-              <span className="text-[17px] font-extrabold tracking-tight">
+              <span className="font-display text-[17px] font-extrabold">
                 Cyclefied
               </span>
             </button>
@@ -495,7 +495,7 @@ export function PhotoPicker() {
         <header className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-[var(--ink)]">
             <LogoMark className="h-[26px] w-[26px]" />
-            <span className="text-[17px] font-extrabold tracking-tight">
+            <span className="font-display text-[17px] font-extrabold">
               Cyclefied
             </span>
           </div>
@@ -515,7 +515,7 @@ export function PhotoPicker() {
                 <p className="text-[14px] font-semibold text-[var(--ink-muted)] md:text-[16px]">
                   Wait before you toss
                 </p>
-                <h1 className="text-[46px] font-extrabold leading-[1.02] text-[var(--ink)] md:text-[60px]">
+                <h1 className="font-display text-[40px] font-extrabold leading-[1.04] text-[var(--ink)] sm:text-[46px] md:text-[60px]">
                   Don&apos;t throw it yet.
                 </h1>
                 <p className="text-[16px] leading-[1.45] text-[var(--ink-muted)] md:text-[17px]">

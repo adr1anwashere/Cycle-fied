@@ -248,11 +248,14 @@ export function PhotoPicker() {
   const previewImage = "image" in state ? state.image : null;
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)] px-7 py-6">
+    // Full-bleed gradient wrapper — the background now fills the whole viewport width.
+    // On desktop the gradient stretches edge-to-edge; content stays in a centered 480 px column.
+    <section className="relative w-full overflow-hidden bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)]">
       {fileInput}
       {liveRegion}
 
-      <div className="relative z-10 flex flex-col gap-6">
+      {/* Centered content column — max 480 px on mobile, 520 px on md+ */}
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-6 px-7 py-6 md:max-w-[520px]">
         <header className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-[var(--ink)]">
             <LogoMark className="h-[26px] w-[26px]" />
@@ -270,7 +273,8 @@ export function PhotoPicker() {
           <p className="text-sm font-bold text-[var(--ink-muted)]">
             Wait before you toss
           </p>
-          <h1 className="text-[46px] font-extrabold leading-[1.02] text-[var(--ink)]">
+          {/* Hero headline: slightly larger on wide screens */}
+          <h1 className="text-[46px] font-extrabold leading-[1.02] text-[var(--ink)] md:text-[52px]">
             Don&apos;t throw it yet.
           </h1>
           <p className="text-[16px] leading-[1.45] text-[var(--ink-muted)]">
@@ -419,13 +423,17 @@ export function PhotoPicker() {
             </button>
           </div>
         )}
+
+        {/* Privacy note sits ABOVE the hills, inside the scrollable content column.
+            pb-[216px] pushes the column bottom above the 200 px illustration
+            so the note is never covered by the trees. */}
+        <p className="mt-auto pb-[216px] pt-6 rounded-2xl bg-white/75 px-3 py-2 text-[12px] leading-[1.4] text-[var(--ink-muted)]">
+          Do not upload faces or personal information. Photos are sent to Google
+          Gemini (free tier) for analysis and are not stored by Cyclefied.
+        </p>
       </div>
 
-      <p className="relative z-10 mt-6 rounded-2xl bg-white/75 px-3 py-2 text-[12px] leading-[1.4] text-[var(--ink-muted)]">
-        Do not upload faces or personal information. Photos are sent to Google
-        Gemini (free tier) for analysis and are not stored by Cyclefied.
-      </p>
-
+      {/* Hills: positioned at the very bottom of the section, full viewport width */}
       <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] w-full" />
     </section>
   );

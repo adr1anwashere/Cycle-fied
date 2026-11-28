@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import "./globals.css";
 
@@ -7,6 +7,10 @@ const nunito = Nunito({
   subsets: ["latin"],
   weight: ["400", "600", "700", "800"],
 });
+
+export const viewport: Viewport = {
+  themeColor: "#8FD3F4",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cycle-fied.vercel.app"),

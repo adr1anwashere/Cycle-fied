@@ -494,7 +494,7 @@ One paragraph with:
 | 4 Result experience | [x] | 2026-11-28 | phase-4-complete |
 | 5 Find a place | [x] | 2026-11-28 | phase-5-complete |
 | 6 Counter | [x] | 2026-11-28 | phase-6-complete |
-| 7 Hardening | [ ] | | |
+| 7 Hardening | [x] | 2026-11-28 | phase-7-complete |
 | 8 Polish and a11y | [ ] | | |
 | 9 Deployment | [ ] | | |
 | 10 Evaluation | [ ] | | |

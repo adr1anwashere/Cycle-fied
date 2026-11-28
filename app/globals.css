@@ -55,4 +55,25 @@ body {
   .counter-pulse {
     animation: counterPulse 300ms ease-out;
   }
+
+  @keyframes softDotPulse {
+    0%,
+    80%,
+    100% {
+      opacity: 0.35;
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+
+  .loading-dot-1 {
+    animation: softDotPulse 1.2s infinite ease-in-out;
+  }
+  .loading-dot-2 {
+    animation: softDotPulse 1.2s infinite ease-in-out 0.2s;
+  }
+  .loading-dot-3 {
+    animation: softDotPulse 1.2s infinite ease-in-out 0.4s;
+  }
 }

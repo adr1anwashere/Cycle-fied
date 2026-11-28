@@ -363,9 +363,14 @@ export function PhotoPicker() {
               type="button"
               disabled
               aria-disabled="true"
-              className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-75"
+              className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-85"
             >
-              Looking at your item...
+              <span>Looking at your item</span>
+              <span className="inline-flex gap-1" aria-hidden="true">
+                <span className="loading-dot-1 h-1.5 w-1.5 rounded-full bg-white" />
+                <span className="loading-dot-2 h-1.5 w-1.5 rounded-full bg-white" />
+                <span className="loading-dot-3 h-1.5 w-1.5 rounded-full bg-white" />
+              </span>
             </button>
             <button
               type="button"

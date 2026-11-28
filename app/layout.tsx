@@ -9,9 +9,24 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cycle-fied.vercel.app"),
   title: "Cyclefied: don't throw it yet",
   description:
     "Photograph an item you're about to throw away and get one clear recommendation: repair, donate, sell, recycle, or trash.",
+  openGraph: {
+    title: "Cyclefied: don't throw it yet",
+    description:
+      "Snap a photo to see whether to repair, donate, sell, recycle, or toss it.",
+    url: "https://cycle-fied.vercel.app",
+    siteName: "Cyclefied",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cyclefied: don't throw it yet",
+    description:
+      "Snap a photo to see whether to repair, donate, sell, recycle, or toss it.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

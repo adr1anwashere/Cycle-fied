@@ -55,7 +55,7 @@ export function DonutChart({ kept, byOutcome }: DonutChartProps) {
       </svg>
 
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[44px] font-extrabold leading-none text-[var(--ink)]">
+        <span className="font-display text-[44px] font-extrabold leading-none text-[var(--ink)]">
           {kept}
         </span>
         <span className="mt-1 text-[13px] font-bold text-[var(--ink-muted)]">

@@ -111,3 +111,24 @@
 1. **Occasional `502 UPSTREAM_ERROR` (`13_Used backpack.png`, `27_Used board game.png`):** 2 of 30 calls failed even after 1 retry, bringing reliability to `93%` (just under `95%`). **Concrete fix:** If the model repeats `recommendation` as `fallback` or hits a transient upstream error, allow a brief backoff retry or normalize `fallback` safely.
 2. **Over-guessing on blurry photos (`30_blurry.jpg`):** Gemini guessed `recycle (Laptop)` with `medium` confidence instead of `recognizable: false`. **Concrete fix:** Tighten `SYSTEM_PROMPT` to return `recognizable: false` whenever motion blur or heavy crop obscures the item's condition.
 3. **Everyday packaging given `donate` (`22_Glass jar.png`):** An ordinary clean glass jar was recommended for `donate` rather than `recycle`. **What I'd do next:** Add a prompt rule preferring `recycle` for ordinary empty food jars/containers.
+
+---
+
+## Tier 1 UI upgrade — 2026-11-28, branch `tier1-ui`
+
+Presentation and UX improvements only. API, prompt, schema, history and eval are untouched; eval not re-run. Sample scans are not counted.
+
+### What changed
+- **HillsIllustration** redrawn with a wide viewBox (1440×260) and smooth cubic-bezier hill curves (no triangular trees). Three rolling layers (#CDEFC8, #8FD6A0, #4FA77F) plus a flat dark strip (#1F5C58) at the very bottom. Height 180 px on phones, 240 px on md+.
+- **Privacy note padding** fixed: `pb-[220px]` spacer moved to a wrapper `div` so the white pill is only as tall as its two lines of text.
+- **Sample photos** added (`public/samples/sample-{1,2,3}.jpg`). `lib/samples.ts` lists them (worn sneakers, fallen leaf, frayed cable). Clicking a sample fetches the file, resizes it, and POSTs to `/api/analyze` exactly like a real upload. Sample results show a "Sample photo" badge and do NOT increment the counter or history.
+- **Desktop two-column layout — Home** (md+): left = logo, hero, main button, chips, privacy note; right = sample card (white/75%, rounded 24 px). Phones unchanged.
+- **Desktop two-column layout — Result** (md+): left = sticky photo (cover, up to 480 px); right = item, outcome, reason, fallback, action buttons, disclaimer. Wave illustration hidden on desktop. Phones unchanged.
+- **Loading state shimmer**: preview photo stays in place during the API call; a dark veil + animated light sweep + "Looking at your item…" label appear on top. With `prefers-reduced-motion`, sweep is suppressed; veil and label remain.
+- **globals.css**: added `shimmerSweep` keyframe and `.shimmer-sweep` class (guarded by `prefers-reduced-motion: no-preference`).
+
+### Files changed (source only)
+`components/Illustrations.tsx`, `components/PhotoPicker.tsx`, `components/ResultCard.tsx`, `app/globals.css`, `lib/samples.ts` *(new)*, `public/samples/sample-{1,2,3}.jpg` *(new)*, `NOTES.md`
+
+### Off-limits files — confirmed untouched
+`app/api/analyze`, `lib/prompt.ts`, `lib/schema.ts`, `lib/gemini.ts`, `lib/history.ts`, `package.json`, `package-lock.json`, `eval/`

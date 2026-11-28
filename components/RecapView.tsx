@@ -27,8 +27,13 @@ export function RecapView({
   return (
     // Full-bleed gradient — no white side bands on desktop.
     // On phone: single column. On md+: two-column grid (donut left, recent list right).
-    <section className="w-full min-h-dvh bg-gradient-to-b from-[var(--sky-soft)] to-[var(--surface)]">
-      <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col justify-between px-7 py-6 md:max-w-[880px]">
+    <section className="relative w-full min-h-dvh overflow-hidden bg-gradient-to-b from-[var(--sky-soft)] to-[var(--surface)]">
+      {/* Subtle grain texture on the page background only */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
+      />
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col justify-between px-7 py-6 md:max-w-[880px]">
         <div className="flex flex-col gap-5">
           <header className="flex items-center justify-between">
             <button
@@ -45,7 +50,7 @@ export function RecapView({
             <span className="text-[12px] font-extrabold uppercase tracking-[0.07em] text-[var(--brand)]">
               Your impact
             </span>
-            <h2 className="text-[28px] font-extrabold leading-[1.12] text-[var(--ink)]">
+            <h2 className="font-display text-[28px] font-extrabold leading-[1.12] text-[var(--ink)]">
               {history.kept} {history.kept === 1 ? "item" : "items"} kept out of
               the trash
             </h2>
@@ -69,7 +74,7 @@ export function RecapView({
                       return (
                         <div
                           key={outcome}
-                          className="flex min-h-[44px] items-center justify-between rounded-full bg-[var(--surface)] px-4 shadow-[0_2px_12px_rgba(31,42,90,0.08)]"
+                          className="flex min-h-[44px] items-center justify-between rounded-full bg-[var(--surface)] px-4 shadow-[var(--shadow-card)]"
                         >
                           <div className="flex items-center gap-2">
                             <span
@@ -103,7 +108,7 @@ export function RecapView({
                 <h3 className="text-[13px] font-extrabold uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                   Recently kept out
                 </h3>
-                <ul className="max-h-[168px] overflow-y-auto rounded-[20px] bg-[var(--surface)] shadow-[0_2px_12px_rgba(31,42,90,0.08)] md:max-h-none">
+                <ul className="max-h-[168px] overflow-y-auto rounded-[20px] bg-[var(--surface)] shadow-[var(--shadow-card)] md:max-h-none">
                   {history.recent.map((entry, idx) => {
                     const meta = OUTCOME_META[entry.outcome];
                     return (

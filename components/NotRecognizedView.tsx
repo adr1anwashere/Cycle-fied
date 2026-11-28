@@ -7,27 +7,36 @@ import {
 import { ForestIllustration } from "@/components/Illustrations";
 
 interface NotRecognizedViewProps {
+  /** Preview URL of the analyzed photo — shown as a small thumbnail */
+  previewUrl?: string;
   keptCount: number;
   onOpenRecap: () => void;
   onRetry: () => void;
   onReset: () => void;
 }
 
+// Updated tips per ui-upgrade.md spec A6
 const PHOTO_TIPS = [
   "Center one item in the frame",
-  "Use bright, even lighting",
-  "Avoid glare or heavy blur",
+  "Show the whole item in good light",
+  "Remove clutter from the background",
 ];
 
 export function NotRecognizedView({
+  previewUrl,
   keptCount,
   onOpenRecap,
   onRetry,
   onReset,
 }: NotRecognizedViewProps) {
   return (
-    // Full-bleed gradient — background stretches edge-to-edge on desktop.
+    // Full-bleed gradient — edge to edge on desktop.
     <section className="relative w-full overflow-hidden bg-gradient-to-b from-[var(--surface)] to-[var(--mint-soft)]">
+      {/* Subtle grain texture on the page background only */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
+      />
       <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-5 px-7 py-6">
         <header className="flex items-center justify-between">
           <button
@@ -41,17 +50,32 @@ export function NotRecognizedView({
           <CounterCircle kept={keptCount} onClick={onOpenRecap} />
         </header>
 
-        <div className="flex flex-col gap-2 pt-2">
-          <HelpCircleIcon className="h-10 w-10 text-[var(--brand)]" />
-          <h2 className="text-[30px] font-extrabold leading-[1.12] text-[var(--ink)]">
-            I couldn&apos;t tell what this is.
-          </h2>
-          <p className="text-[16px] leading-[1.45] text-[var(--ink-muted)]">
-            Try a closer, well-lit photo. Nothing was counted.
-          </p>
+        <div className="flex flex-col gap-3 pt-2">
+          {/* Small thumbnail of the analyzed photo, ~96px */}
+          {previewUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={previewUrl}
+              alt="The photo that could not be identified"
+              className="h-24 w-24 rounded-[16px] object-cover"
+            />
+          )}
+
+          <div className="flex items-start gap-3">
+            <HelpCircleIcon className="mt-0.5 h-8 w-8 shrink-0 text-[var(--brand)]" />
+            <div className="flex flex-col gap-1">
+              <h2 className="text-[30px] font-extrabold leading-[1.12] text-[var(--ink)]">
+                I couldn&apos;t tell what this is.
+              </h2>
+              <p className="text-[16px] leading-[1.45] text-[var(--ink-muted)]">
+                Try a closer, well-lit photo. Nothing was counted.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="overflow-hidden rounded-[22px] bg-[var(--surface)] shadow-[0_2px_12px_rgba(31,42,90,0.08)]">
+        {/* Tips card */}
+        <div className="overflow-hidden rounded-[22px] bg-[var(--surface)] shadow-[var(--shadow-card)]">
           {PHOTO_TIPS.map((tip, index) => (
             <div
               key={tip}
@@ -67,7 +91,7 @@ export function NotRecognizedView({
           ))}
         </div>
 
-        {/* Action block: mt-auto on mobile pins to bottom; md+ flows naturally above illustration */}
+        {/* Action block */}
         <div className="mt-auto flex flex-col gap-3 pt-6 md:mt-0">
           <button
             type="button"
@@ -82,8 +106,8 @@ export function NotRecognizedView({
         </div>
       </div>
 
-      {/* Forest illustration: full viewport width, anchored to bottom */}
-      <ForestIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] w-full" />
+      {/* Forest illustration: full viewport width, anchored to bottom (above grain layer) */}
+      <ForestIllustration className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[200px] w-full" />
     </section>
   );
 }

@@ -22,6 +22,7 @@
   --outcome-sell: #7cc4e8;
   --outcome-recycle: #9ed99b;
   --outcome-trash: #9aa8a0;
+  --shadow-card: 0 2px 12px rgba(31, 42, 90, 0.08);
 }
 
 @theme inline {
@@ -34,12 +35,31 @@ body {
   background: var(--surface);
 }
 
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
+/* Shimmer sweep for the loading state photo overlay */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .shimmer-sweep {
+    animation: shimmerSweep 1.6s ease-in-out infinite;
+  }
+
   @keyframes counterPulse {
     0% {
       transform: scale(1);

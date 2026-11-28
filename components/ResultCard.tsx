@@ -9,6 +9,8 @@ interface ResultCardProps {
   result: AnalyzeResult;
   previewUrl: string;
   keptCount: number;
+  /** True when result came from a sample photo — shows "Sample photo" badge. */
+  isSample: boolean;
   onOpenRecap: () => void;
   onReset: () => void;
 }
@@ -23,6 +25,7 @@ export function ResultCard({
   result,
   previewUrl,
   keptCount,
+  isSample,
   onOpenRecap,
   onReset,
 }: ResultCardProps) {
@@ -30,10 +33,11 @@ export function ResultCard({
   const fallback = OUTCOME_META[result.fallback];
 
   return (
-    // Full-bleed white section — background now fills full viewport width.
-    // Content stays in a centered 480 px column.
+    // Full-bleed white section — edge to edge on all widths.
     <section className="relative w-full overflow-hidden bg-[var(--surface)]">
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-5 px-7 py-6">
+
+      {/* Shared header — single column, always above the two-column body */}
+      <div className="mx-auto w-full max-w-[1040px] px-7 pt-6">
         <header className="flex items-center justify-between">
           <button
             type="button"
@@ -45,86 +49,110 @@ export function ResultCard({
           </button>
           <CounterCircle kept={keptCount} onClick={onOpenRecap} />
         </header>
+      </div>
 
-        {/* Photo preview: 16/10 aspect ratio, max 240 px tall, full column width */}
-        <div className="overflow-hidden rounded-[24px] bg-[var(--surface-tint)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={previewUrl}
-            alt={result.item}
-            className="aspect-[16/10] max-h-[240px] w-full object-cover object-center"
-          />
+      {/*
+        Body — single column on phones, two-column on md+.
+        Left: sticky photo (cover, max 440px tall).
+        Right: item info, outcome, reason, fallback, action buttons.
+      */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-7 pb-6 pt-4 md:flex-row md:items-start md:gap-10">
+
+        {/* ── LEFT: photo (sticky on desktop) ── */}
+        <div className="w-full md:sticky md:top-6 md:max-w-[480px] md:shrink-0">
+          <div className="relative overflow-hidden rounded-[24px] bg-[var(--surface-tint)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={previewUrl}
+              alt={result.item}
+              className="aspect-[16/10] w-full object-cover object-center md:aspect-auto md:max-h-[440px]"
+            />
+            {isSample && (
+              <span className="absolute left-3 top-3 rounded-full bg-[var(--ink)]/70 px-3 py-1 text-[12px] font-bold text-white">
+                Sample photo
+              </span>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-col gap-1">
-          {/* Capitalize first letter for display only — stored value is unchanged */}
-          <h2 className="text-[20px] font-extrabold leading-[1.2] text-[var(--ink)]">
-            {cap(result.item)}
-          </h2>
-          <p className="text-[14px] font-semibold text-[var(--ink-muted)]">
-            {cap(result.condition)}
-          </p>
-        </div>
+        {/* ── RIGHT: content + actions ── */}
+        <div className="flex w-full flex-col gap-5">
 
-        <div className="flex flex-col gap-3">
-          <span className="text-[13px] font-extrabold uppercase tracking-[0.07em] text-[var(--brand)]">
-            Best option
-          </span>
-
-          <div className="flex items-center gap-4">
-            <div
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
-              style={{
-                backgroundColor: primary.colorVar,
-                color: primary.iconColor,
-              }}
-            >
-              <OutcomeIcon outcome={result.recommendation} className="h-7 w-7" />
-            </div>
-            <p className="text-[50px] font-extrabold leading-none text-[var(--ink)]">
-              {primary.label}
+          {/* Item name (26px desktop) and condition (15px) */}
+          <div className="flex flex-col gap-1">
+            <h2 className="text-[20px] font-extrabold leading-[1.2] text-[var(--ink)] md:text-[26px]">
+              {cap(result.item)}
+            </h2>
+            <p className="text-[14px] font-semibold text-[var(--ink-muted)] md:text-[15px]">
+              {cap(result.condition)}
             </p>
           </div>
 
-          <p className="text-[16px] leading-[1.45] text-[var(--ink-muted)]">
-            {result.reason}
-          </p>
+          {/* Best option */}
+          <div className="flex flex-col gap-3">
+            <span className="text-[13px] font-extrabold uppercase tracking-[0.07em] text-[var(--brand)]">
+              Best option
+            </span>
 
-          <div className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[var(--surface-tint)] px-4 text-[14px] font-bold text-[var(--ink)]">
-            <span>Or you could: {fallback.label}</span>
+            {/* Outcome icon (64px on desktop) + outcome word (64px on desktop) */}
+            <div className="flex items-center gap-4">
+              <div
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full md:h-16 md:w-16"
+                style={{
+                  backgroundColor: primary.colorVar,
+                  color: primary.iconColor,
+                }}
+              >
+                <OutcomeIcon outcome={result.recommendation} className="h-7 w-7 md:h-8 md:w-8" />
+              </div>
+              <p className="font-display text-[50px] font-extrabold leading-none text-[var(--ink)] md:text-[64px]">
+                {primary.label}
+              </p>
+            </div>
+
+            {/* Reason: 17px desktop */}
+            <p className="text-[16px] leading-[1.45] text-[var(--ink-muted)] md:text-[17px]">
+              {result.reason}
+            </p>
+
+            {/* Fallback pill */}
+            <div className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[var(--surface-tint)] px-4 text-[14px] font-bold text-[var(--ink)]">
+              <span>Or you could: {fallback.label}</span>
+            </div>
           </div>
-        </div>
 
-        {/*
-          Action block:
-          - Mobile: mt-auto pushes it to the bottom of the flex column.
-          - md+: static flow, sits right below the fallback pill with pt-6 spacing.
-        */}
-        <div className="mt-auto flex flex-col gap-3 pt-6 md:mt-0">
-          <FindPlaceButton
-            recommendation={result.recommendation}
-            item={result.item}
-            searchHint={result.searchHint}
-          />
-          <button
-            type="button"
-            onClick={onReset}
-            className={
-              result.recommendation === "trash"
-                ? "flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
-                : "flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-white/90 px-6 text-[16px] font-bold text-[var(--ink)] transition active:brightness-95"
-            }
-          >
-            Try another item
-          </button>
-          <p className="pb-[200px] text-center text-[12px] leading-[1.4] text-[var(--ink-muted)] md:pb-6">
-            AI can be wrong. Check local rules.
-          </p>
+          {/*
+            Action block.
+            Phone: mt-auto + pb-[160px] clears the wave.
+            md+:  mt-6, no pinning, no wave padding.
+          */}
+          <div className="mt-auto flex flex-col gap-3 pb-[160px] pt-6 md:mt-6 md:pb-6">
+            {/* Primary: Find … near me (56px) */}
+            <FindPlaceButton
+              recommendation={result.recommendation}
+              item={result.item}
+              searchHint={result.searchHint}
+            />
+            {/* Secondary: Try another item — outlined style per spec */}
+            <button
+              type="button"
+              onClick={onReset}
+              className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] border-2 border-[var(--ink)] px-6 text-[16px] font-bold text-[var(--ink)] transition hover:bg-[var(--ink)] hover:text-white active:brightness-95"
+            >
+              Try another item
+            </button>
+            <p className="text-center text-[12px] leading-[1.4] text-[var(--ink-muted)]">
+              AI can be wrong. Check local rules.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Wave illustration: full viewport width, anchored to bottom */}
-      <WaveIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[190px] w-full" />
+      {/*
+        Wave: full-bleed, ~150px tall, two flat layers (#CFEFFA, #E4F6F1).
+        On desktop the action block is not at the bottom, so wave is hidden on md+.
+      */}
+      <WaveIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[150px] w-full md:hidden" />
     </section>
   );
 }

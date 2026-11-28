@@ -72,7 +72,15 @@ Define these once as CSS variables (or in the Tailwind theme). Never hard-code a
 
 ### 2.2 Typography
 
-**Font:** Nunito (weights 400, 600, 700, 800), loaded from Google Fonts, with the fallback stack `system-ui, sans-serif`.
+**Pairing:** **Fraunces** for display (`--font-display`, weights 700 and 800, `display: "swap"`, `letter-spacing: -0.01em`), **Nunito** (`--font-nunito`, weights 400, 600, 700, 800) for everything else. Both are loaded via `next/font/google` (never `<link>` tags).
+
+**Elements using Fraunces (`--font-display`):**
+- Home hero headline (*"Don't throw it yet."*)
+- Result outcome word (*Repair*, *Donate*, *Sell*, *Recycle*, *Trash*)
+- Recap headline (*"N items kept out of the trash"*) and donut center number
+- Cyclefied wordmark
+
+All other text stays in Nunito (buttons, chips, body text, labels, item names, the counter circle number, the Not-recognized screen, and error messages).
 
 | Role | Size / line height | Weight |
 |---|---|---|
@@ -165,6 +173,18 @@ Illustrations are **simple vector shapes drawn inline as SVG** (no image files, 
 - Needed: camera, loop-and-leaf (logo), chevron-left, wrench (repair), heart (donate), tag (sell), recycle loop (recycle), trash can, map pin, check, help circle.
 - Decorative icons get `aria-hidden="true"`. Icon-only buttons get an `aria-label`.
 - No emoji in the interface.
+
+---
+
+## 4.1 Texture
+
+- **Grain asset:** `public/textures/grain.svg` (200 x 200 px `feTurbulence` fractal noise converted to grayscale; never use `data:` URIs due to CSP).
+- **Placement:** Use as a tiled CSS background (`background-size: 200px`) on a single dedicated, `aria-hidden="true"`, `pointer-events-none` layer at the page-background level (`z-0`), below all content and illustrations. Never use a full-screen CSS or SVG filter.
+- **Opacity limit:** **4-6%** (0.04-0.06). Keep it barely perceptible — soft depth, not noise.
+- **Where allowed:** Full-bleed gradient backgrounds only (Home sky-to-mint gradient, Recap `--sky-soft` wash, Not-recognized gradient).
+- **Where NOT allowed:** Result screen (white), cards, pills, buttons, inputs, photos, or the hills' dark foreground band (`#1F5C58`).
+- **Hills and mountains:** Each layer may use a subtle vertical gradient and a faint 1 px white ridge line (`stroke-opacity` ~0.6 back, ~0.5 middle, ~0.4 front).
+- **Removal rule:** Remove the grain layer immediately if it hurts text legibility, mobile performance, or screen-recording / video compression quality.
 
 ---
 

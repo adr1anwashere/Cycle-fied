@@ -6,8 +6,8 @@
 
 ## 1. Project & Hosting
 - **GitHub Repo:** `https://github.com/adr1anwashere/Cycle-fied` (verify public visibility & MIT `LICENSE`)
-- **Planned Vercel Address:** `cycle-fied.vercel.app` (record exact assigned URL in Phase 1)
-- **Live Status:** Not yet deployed
+- **Assigned Vercel Address:** `https://cycle-fied.vercel.app` (claimed 2026-11-28)
+- **Live Status:** Starter page deployed (Phase 1)
 
 ---
 

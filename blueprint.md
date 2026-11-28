@@ -491,8 +491,8 @@ One paragraph with:
 | 1 Scaffold and CI | [x] | 2026-11-28 | phase-1-complete |
 | 2 AI service layer | [x] | 2026-11-28 | phase-2-complete |
 | 3 Capture flow | [x] | 2026-11-28 | phase-3-complete |
-| 4 Result experience | [ ] | | |
-| 5 Find a place | [ ] | | |
+| 4 Result experience | [x] | 2026-11-28 | phase-4-complete |
+| 5 Find a place | [x] | 2026-11-28 | phase-5-complete |
 | 6 Counter | [ ] | | |
 | 7 Hardening | [ ] | | |
 | 8 Polish and a11y | [ ] | | |

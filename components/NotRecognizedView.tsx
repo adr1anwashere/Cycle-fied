@@ -1,3 +1,4 @@
+import { CounterCircle } from "@/components/CounterCircle";
 import {
   CheckIcon,
   ChevronLeftIcon,
@@ -6,6 +7,8 @@ import {
 import { ForestIllustration } from "@/components/Illustrations";
 
 interface NotRecognizedViewProps {
+  keptCount: number;
+  onOpenRecap: () => void;
   onRetry: () => void;
   onReset: () => void;
 }
@@ -17,6 +20,8 @@ const PHOTO_TIPS = [
 ];
 
 export function NotRecognizedView({
+  keptCount,
+  onOpenRecap,
   onRetry,
   onReset,
 }: NotRecognizedViewProps) {
@@ -32,6 +37,7 @@ export function NotRecognizedView({
             <ChevronLeftIcon className="h-5 w-5" />
             <span>Back</span>
           </button>
+          <CounterCircle kept={keptCount} onClick={onOpenRecap} />
         </header>
 
         <div className="flex flex-col gap-2 pt-2">

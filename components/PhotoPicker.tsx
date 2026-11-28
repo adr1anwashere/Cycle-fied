@@ -1,10 +1,20 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { CounterCircle } from "@/components/CounterCircle";
 import { CameraIcon, LogoMark } from "@/components/Icons";
 import { HillsIllustration } from "@/components/Illustrations";
 import { NotRecognizedView } from "@/components/NotRecognizedView";
+import { RecapView } from "@/components/RecapView";
 import { ResultCard } from "@/components/ResultCard";
+import {
+  clearHistory,
+  getHistorySnapshot,
+  getServerHistorySnapshot,
+  recordScan,
+  saveHistory,
+  subscribeHistory,
+} from "@/lib/history";
 import { OUTCOME_META } from "@/lib/outcomes";
 import { resizeImageForUpload, type ResizedImageResult } from "@/lib/resizeImage";
 import { RECOMMENDATIONS, type AnalyzeResult } from "@/lib/schema";
@@ -23,6 +33,12 @@ type AnalyzeState =
 export function PhotoPicker() {
   const inputId = useId();
   const [state, setState] = useState<AnalyzeState>({ status: "idle" });
+  const history = useSyncExternalStore(
+    subscribeHistory,
+    getHistorySnapshot,
+    getServerHistorySnapshot
+  );
+  const [showRecap, setShowRecap] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const activePreviewUrlRef = useRef<string | null>(null);
 
@@ -93,10 +109,12 @@ export function PhotoPicker() {
       const data: unknown = await response.json().catch(() => null);
 
       if (response.ok && data && typeof data === "object") {
+        const result = data as AnalyzeResult;
+        saveHistory(recordScan(history, result.item, result.recommendation));
         setState({
           status: "success",
           image,
-          result: data as AnalyzeResult,
+          result,
         });
         return;
       }
@@ -182,6 +200,20 @@ export function PhotoPicker() {
     </div>
   );
 
+  if (showRecap) {
+    return (
+      <>
+        {fileInput}
+        {liveRegion}
+        <RecapView
+          history={history}
+          onBack={() => setShowRecap(false)}
+          onResetHistory={() => clearHistory()}
+        />
+      </>
+    );
+  }
+
   if (state.status === "success") {
     return (
       <>
@@ -190,6 +222,8 @@ export function PhotoPicker() {
         <ResultCard
           result={state.result}
           previewUrl={state.image.previewUrl}
+          keptCount={history.kept}
+          onOpenRecap={() => setShowRecap(true)}
           onReset={handleReset}
         />
       </>
@@ -201,7 +235,12 @@ export function PhotoPicker() {
       <>
         {fileInput}
         {liveRegion}
-        <NotRecognizedView onRetry={handleReset} onReset={handleReset} />
+        <NotRecognizedView
+          keptCount={history.kept}
+          onOpenRecap={() => setShowRecap(true)}
+          onRetry={handleReset}
+          onReset={handleReset}
+        />
       </>
     );
   }
@@ -221,6 +260,10 @@ export function PhotoPicker() {
               Cyclefied
             </span>
           </div>
+          <CounterCircle
+            kept={history.kept}
+            onClick={() => setShowRecap(true)}
+          />
         </header>
 
         <div className="flex flex-col gap-2">

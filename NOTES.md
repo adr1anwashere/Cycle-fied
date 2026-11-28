@@ -51,7 +51,7 @@
 
 ## 6. Decisions Log
 - **2026-11-28:** Initialized `NOTES.md` in Phase 0 with verified Gemini free-tier data terms and Vercel 4.5 MB body size limit.
-- **2026-11-28 (Phase 2):** Switched `GEMINI_MODEL` in `lib/config.ts` to `gemini-3.5-flash-lite` after `gemini-2.5-flash` returned `404 NOT_FOUND` for new keys and `gemini-3.8-flash` hit a 20 requests/day free-tier cap. Also converted `09_Close up wall.png` (which was actually HEIF/HEIC inside a `.png` filename) to JPEG.
+- **2026-11-28 (Phase 5):** Updated `donate` Maps query in `lib/mapLinks.ts` to `"charity thrift store donation drop-off near me"` after real-phone testing showed `"donation centers near me"` prioritized blood donation clinics.
 
 ---
 

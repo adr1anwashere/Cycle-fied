@@ -1,3 +1,5 @@
+import { CounterCircle } from "@/components/CounterCircle";
+import { FindPlaceButton } from "@/components/FindPlaceButton";
 import { ChevronLeftIcon, OutcomeIcon } from "@/components/Icons";
 import { WaveIllustration } from "@/components/Illustrations";
 import { OUTCOME_META } from "@/lib/outcomes";
@@ -6,10 +8,18 @@ import type { AnalyzeResult } from "@/lib/schema";
 interface ResultCardProps {
   result: AnalyzeResult;
   previewUrl: string;
+  keptCount: number;
+  onOpenRecap: () => void;
   onReset: () => void;
 }
 
-export function ResultCard({ result, previewUrl, onReset }: ResultCardProps) {
+export function ResultCard({
+  result,
+  previewUrl,
+  keptCount,
+  onOpenRecap,
+  onReset,
+}: ResultCardProps) {
   const primary = OUTCOME_META[result.recommendation];
   const fallback = OUTCOME_META[result.fallback];
 
@@ -25,6 +35,7 @@ export function ResultCard({ result, previewUrl, onReset }: ResultCardProps) {
             <ChevronLeftIcon className="h-5 w-5" />
             <span>Back</span>
           </button>
+          <CounterCircle kept={keptCount} onClick={onOpenRecap} />
         </header>
 
         <div className="overflow-hidden rounded-[24px] bg-[var(--surface-tint)]">
@@ -76,10 +87,19 @@ export function ResultCard({ result, previewUrl, onReset }: ResultCardProps) {
       </div>
 
       <div className="relative z-10 flex flex-col gap-3 pt-8">
+        <FindPlaceButton
+          recommendation={result.recommendation}
+          item={result.item}
+          searchHint={result.searchHint}
+        />
         <button
           type="button"
           onClick={onReset}
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
+          className={
+            result.recommendation === "trash"
+              ? "flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
+              : "flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-white/90 px-6 text-[16px] font-bold text-[var(--ink)] transition active:brightness-95"
+          }
         >
           Try another item
         </button>

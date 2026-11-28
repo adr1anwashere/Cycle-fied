@@ -3,75 +3,60 @@ interface IllustrationProps {
 }
 
 /**
- * HillsIllustration — wide viewBox (1440×260) so the illustration looks great
- * at any desktop width. Three smooth rolling hill layers (no triangular trees)
- * plus a flat dark strip at the bottom for depth.
- *
- * preserveAspectRatio="xMidYMax slice" keeps the hills anchored to the bottom
- * edge and fills the full width at all sizes.
+ * HillsIllustration — paths from ui-upgrade.md spec (viewBox 0 0 1280 180).
+ * Three smooth rolling hill layers, no triangular trees, flat dark band at bottom.
+ * preserveAspectRatio="xMidYMax slice" anchors to the bottom edge at all widths.
  */
 export function HillsIllustration({ className = "" }: IllustrationProps) {
   return (
     <svg
-      viewBox="0 0 1440 260"
+      viewBox="0 0 1280 180"
       preserveAspectRatio="xMidYMax slice"
       fill="none"
       aria-hidden="true"
       className={className}
     >
-      {/* Back layer — lightest green, broad rolling wave */}
+      {/* Back layer */}
       <path
-        d="M0 110
-           C120 70 260 55 400 80
-           C540 105 660 130 800 120
-           C940 110 1080 75 1220 90
-           C1320 102 1390 115 1440 110
-           L1440 260 L0 260 Z"
+        d="M0 70 C160 30 320 60 520 74 C720 88 900 40 1280 52 L1280 180 L0 180Z"
         fill="var(--hill-1)"
       />
-      {/* Middle layer — mid green, slightly steeper roll */}
+      {/* Middle layer */}
       <path
-        d="M0 155
-           C100 125 230 110 380 135
-           C520 158 650 175 800 165
-           C950 155 1090 128 1240 148
-           C1340 162 1400 170 1440 165
-           L1440 260 L0 260 Z"
+        d="M0 108 C180 84 360 100 560 108 C780 118 1000 90 1280 98 L1280 180 L0 180Z"
         fill="var(--hill-2)"
       />
-      {/* Front layer — darkest green, closest to viewer */}
+      {/* Front layer */}
       <path
-        d="M0 196
-           C90 174 210 162 360 182
-           C500 200 640 215 800 207
-           C960 199 1100 178 1260 194
-           C1360 206 1410 212 1440 208
-           L1440 260 L0 260 Z"
+        d="M0 140 C200 124 420 136 640 140 C860 144 1060 128 1280 132 L1280 180 L0 180Z"
         fill="var(--hill-3)"
       />
-      {/* Flat forest strip at the very bottom — about 28 px tall */}
-      <rect x="0" y="232" width="1440" height="28" fill="var(--forest)" />
+      {/* Flat dark band — 22px tall at y=158 */}
+      <rect x="0" y="158" width="1280" height="22" fill="#1F5C58" />
     </svg>
   );
 }
 
+/**
+ * WaveIllustration — two flat layers per spec: #CFEFFA and #E4F6F1.
+ * About 150px tall, full-bleed, no text on artwork.
+ */
 export function WaveIllustration({ className = "" }: IllustrationProps) {
   return (
     <svg
-      viewBox="0 0 390 190"
+      viewBox="0 0 1280 150"
       preserveAspectRatio="none"
       fill="none"
       aria-hidden="true"
       className={className}
     >
       <path
-        d="M0 44C90 12 185 68 280 38C330 22 365 26 390 38V190H0V44Z"
-        fill="var(--sky-soft)"
+        d="M0 40 C200 10 460 60 640 36 C820 12 1040 54 1280 32 L1280 150 L0 150Z"
+        fill="#CFEFFA"
       />
       <path
-        d="M0 84C98 54 195 106 296 76C340 64 370 68 390 78V190H0V84Z"
-        fill="var(--mint)"
-        fillOpacity="0.65"
+        d="M0 78 C220 52 480 94 640 72 C800 50 1040 86 1280 70 L1280 150 L0 150Z"
+        fill="#E4F6F1"
       />
     </svg>
   );

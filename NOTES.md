@@ -45,12 +45,13 @@
 
 | Version | Date | Summary of change | Eval notes |
 |---|---|---|---|
-| — | — | — | — |
+| v1 | 2026-11-28 | Initial discard-advice + hazard + privacy prompt (`gemini-3.5-flash-lite`) | 10 starter images tested: 9 returned `200` valid JSON (including safe-disposal reasons for battery & aerosol), 1 close-up wall returned `422 UNRECOGNIZABLE`. Latency 1.0–2.5 s. |
 
 ---
 
 ## 6. Decisions Log
 - **2026-11-28:** Initialized `NOTES.md` in Phase 0 with verified Gemini free-tier data terms and Vercel 4.5 MB body size limit.
+- **2026-11-28 (Phase 2):** Switched `GEMINI_MODEL` in `lib/config.ts` to `gemini-3.5-flash-lite` after `gemini-2.5-flash` returned `404 NOT_FOUND` for new keys and `gemini-3.8-flash` hit a 20 requests/day free-tier cap. Also converted `09_Close up wall.png` (which was actually HEIF/HEIC inside a `.png` filename) to JPEG.
 
 ---
 

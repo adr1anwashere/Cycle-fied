@@ -6,7 +6,7 @@ export function HillsIllustration({ className = "" }: IllustrationProps) {
   return (
     <svg
       viewBox="0 0 390 200"
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMax slice"
       fill="none"
       aria-hidden="true"
       className={className}

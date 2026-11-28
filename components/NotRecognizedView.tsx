@@ -26,8 +26,9 @@ export function NotRecognizedView({
   onReset,
 }: NotRecognizedViewProps) {
   return (
-    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[var(--surface)] to-[var(--mint-soft)] px-7 py-6">
-      <div className="relative z-10 flex flex-col gap-5">
+    // Full-bleed gradient — background stretches edge-to-edge on desktop.
+    <section className="relative w-full overflow-hidden bg-gradient-to-b from-[var(--surface)] to-[var(--mint-soft)]">
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-5 px-7 py-6">
         <header className="flex items-center justify-between">
           <button
             type="button"
@@ -65,21 +66,23 @@ export function NotRecognizedView({
             </div>
           ))}
         </div>
+
+        {/* Action block: mt-auto on mobile pins to bottom; md+ flows naturally above illustration */}
+        <div className="mt-auto flex flex-col gap-3 pt-6 md:mt-0">
+          <button
+            type="button"
+            onClick={onRetry}
+            className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
+          >
+            Try another photo
+          </button>
+          <p className="pb-[200px] text-center text-[12px] leading-[1.4] text-[var(--ink-muted)] md:pb-6">
+            AI can be wrong. Check local rules.
+          </p>
+        </div>
       </div>
 
-      <div className="relative z-10 flex flex-col gap-3 pt-8">
-        <button
-          type="button"
-          onClick={onRetry}
-          className="flex min-h-[54px] w-full items-center justify-center rounded-[27px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
-        >
-          Try another photo
-        </button>
-        <p className="text-center text-[12px] leading-[1.4] text-[var(--ink-muted)]">
-          AI can be wrong. Check local rules.
-        </p>
-      </div>
-
+      {/* Forest illustration: full viewport width, anchored to bottom */}
       <ForestIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] w-full" />
     </section>
   );

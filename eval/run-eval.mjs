@@ -109,6 +109,36 @@ async function main() {
 
   await fs.writeFile(RESULTS_CSV, `${rows.join("\n")}\n`, "utf8");
   console.log(`\nWrote ${imageFiles.length} rows to ${RESULTS_CSV}`);
+
+  // Compute Phase 10 summary metrics
+  const parsedRows = rows.slice(1).map((line) => {
+    const cols = line.split('","').map((c) => c.replace(/^"|"$/g, ""));
+    return {
+      status: Number(cols[1]),
+      durationMs: Number(cols[2]),
+      recommendation: cols[5],
+    };
+  });
+
+  const validRuns = parsedRows.filter((r) => r.status === 200 || r.status === 422);
+  const okRuns = parsedRows.filter((r) => r.status === 200);
+  const keptRuns = okRuns.filter((r) => r.recommendation !== "trash");
+  const sortedDurations = parsedRows.map((r) => r.durationMs).sort((a, b) => a - b);
+  const mid = Math.floor(sortedDurations.length / 2);
+  const medianMs =
+    sortedDurations.length % 2 === 0
+      ? Math.round((sortedDurations[mid - 1] + sortedDurations[mid]) / 2)
+      : sortedDurations[mid];
+
+  const reliabilityPct = Math.round((validRuns.length / parsedRows.length) * 100);
+  const steerAwayPct =
+    okRuns.length > 0 ? Math.round((keptRuns.length / okRuns.length) * 100) : 0;
+
+  console.log("--- Summary Metrics ---");
+  console.log(`Total images:   ${parsedRows.length}`);
+  console.log(`Reliability:    ${validRuns.length}/${parsedRows.length} (${reliabilityPct}%)`);
+  console.log(`Steer-away:     ${keptRuns.length}/${okRuns.length} (${steerAwayPct}%)`);
+  console.log(`Median latency: ${medianMs} ms`);
 }
 
 main();

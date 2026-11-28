@@ -496,6 +496,6 @@ One paragraph with:
 | 6 Counter | [x] | 2026-11-28 | phase-6-complete |
 | 7 Hardening | [x] | 2026-11-28 | phase-7-complete |
 | 8 Polish and a11y | [ ] | | |
-| 9 Deployment | [ ] | | |
-| 10 Evaluation | [ ] | | |
+| 9 Deployment | [x] | 2026-11-28 | v1.0.0-rc1 |
+| 10 Evaluation | [x] | 2026-11-28 | phase-10-complete |
 | 11 Submission | [ ] | | |

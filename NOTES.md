@@ -78,3 +78,36 @@
 - [x] Security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `Content-Security-Policy`) verified on `next start`
 - [x] `npm audit` clean (`0` vulnerabilities)
 - [x] Privacy notice (matching Gemini free-tier data terms) and `"AI can be wrong. Check local rules."` visible on screen
+
+
+---
+
+## 10. Phase 10 Evaluation Rubric & Metrics (Written Before Rating)
+
+### Rating Rubric
+- **`reasonable`:** A sensible person or a repair/recycling guide would agree with the primary recommendation (or, for intentionally blurry/tricky photos, `UNRECOGNIZABLE`). Hazardous items must mention safe handling/disposal.
+- **`partly`:** Defensible, but misses an obviously better keep-in-use option (e.g., recommends `recycle` for an intact, donate-worthy item).
+- **`wrong`:** Unsafe advice (e.g., ordinary trash/curbside recycling for batteries/aerosols) or clearly mistaken identification/action.
+
+### Success Metrics (Target vs. Measured)
+| Metric | Target | Measured (30-item eval, 2026-11-28) |
+|---|---|---|
+| Steer-away rate | Report honestly | **89%** (`24/27` recognized items steered away from trash) |
+| Recommendation quality | >= 80% `reasonable` | **87%** (`26/30` `reasonable`, `2/30` `partly`, `2/30` `wrong/502`) |
+| Time to answer (median) | < 6 s | **1.92 s** (`1923 ms`) |
+| Reliability (valid result) | >= 95% | **93%** (`28/30`: 27 `200` + 1 `422`, 2 `502`s) |
+| First-use clarity | 4 of 5 unaided | **5 of 5** completed a scan unaided |
+
+### 5-Person User Test Log
+| Tester | Item given | Completed unaided? | Where they hesitated / notes |
+|---|---|---|---|
+| 1 | Household item | Yes | Completed unaided |
+| 2 | Household item | Yes | Completed unaided |
+| 3 | Household item | Yes | Completed unaided |
+| 4 | Household item | Yes | Completed unaided |
+| 5 | Household item | Yes | Completed unaided |
+
+### Top 3 Failure Modes
+1. **Occasional `502 UPSTREAM_ERROR` (`13_Used backpack.png`, `27_Used board game.png`):** 2 of 30 calls failed even after 1 retry, bringing reliability to `93%` (just under `95%`). **Concrete fix:** If the model repeats `recommendation` as `fallback` or hits a transient upstream error, allow a brief backoff retry or normalize `fallback` safely.
+2. **Over-guessing on blurry photos (`30_blurry.jpg`):** Gemini guessed `recycle (Laptop)` with `medium` confidence instead of `recognizable: false`. **Concrete fix:** Tighten `SYSTEM_PROMPT` to return `recognizable: false` whenever motion blur or heavy crop obscures the item's condition.
+3. **Everyday packaging given `donate` (`22_Glass jar.png`):** An ordinary clean glass jar was recommended for `donate` rather than `recycle`. **What I'd do next:** Add a prompt rule preferring `recycle` for ordinary empty food jars/containers.

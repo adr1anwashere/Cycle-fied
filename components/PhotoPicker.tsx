@@ -394,6 +394,11 @@ export function PhotoPicker() {
   if (isError || isPreparing) {
     return (
       <section className="relative w-full overflow-hidden bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)]">
+        {/* Subtle grain texture on the page background only */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
+        />
         {fileInput}
         {liveRegion}
 
@@ -433,7 +438,7 @@ export function PhotoPicker() {
                   className="h-24 w-24 rounded-[16px] object-cover"
                 />
               )}
-              <div className="rounded-[20px] bg-white/90 p-4 text-[16px] font-semibold text-[var(--ink)] shadow-[0_2px_12px_rgba(31,42,90,0.08)]">
+              <div className="rounded-[20px] bg-white/90 p-4 text-[16px] font-semibold text-[var(--ink)] shadow-[var(--shadow-card)]">
                 {state.message}
               </div>
               {state.image && (
@@ -463,7 +468,7 @@ export function PhotoPicker() {
           )}
         </div>
 
-        <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[180px] w-full md:h-[240px]" />
+        <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[180px] w-full md:h-[240px]" />
       </section>
     );
   }
@@ -471,6 +476,11 @@ export function PhotoPicker() {
   // Idle Home screen
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)]">
+      {/* Subtle grain texture on the page background only */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
+      />
       {fileInput}
       {liveRegion}
 
@@ -552,7 +562,7 @@ export function PhotoPicker() {
             {/* ── RIGHT COLUMN (desktop only) — sample card ── */}
             <div className="hidden md:block">
               <div
-                className="w-full rounded-[24px] p-[22px] shadow-[0_2px_12px_rgba(31,42,90,0.08)]"
+                className="w-full rounded-[24px] p-[22px] shadow-[var(--shadow-card)]"
                 style={{ backgroundColor: "rgba(255,255,255,0.72)" }}
               >
                 <SampleRow onSampleClick={handleSampleClick} />
@@ -597,8 +607,8 @@ export function PhotoPicker() {
         </div>
       </div>
 
-      {/* Hills: full viewport width, anchored to bottom. 180px phone, 240px md+ */}
-      <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[180px] w-full md:h-[240px]" />
+      {/* Hills: full viewport width, anchored to bottom (above grain layer). 180px phone, 240px md+ */}
+      <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[180px] w-full md:h-[240px]" />
     </section>
   );
 }

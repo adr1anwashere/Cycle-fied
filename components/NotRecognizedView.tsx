@@ -32,6 +32,11 @@ export function NotRecognizedView({
   return (
     // Full-bleed gradient — edge to edge on desktop.
     <section className="relative w-full overflow-hidden bg-gradient-to-b from-[var(--surface)] to-[var(--mint-soft)]">
+      {/* Subtle grain texture on the page background only */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
+      />
       <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-5 px-7 py-6">
         <header className="flex items-center justify-between">
           <button
@@ -70,7 +75,7 @@ export function NotRecognizedView({
         </div>
 
         {/* Tips card */}
-        <div className="overflow-hidden rounded-[22px] bg-[var(--surface)] shadow-[0_2px_12px_rgba(31,42,90,0.08)]">
+        <div className="overflow-hidden rounded-[22px] bg-[var(--surface)] shadow-[var(--shadow-card)]">
           {PHOTO_TIPS.map((tip, index) => (
             <div
               key={tip}
@@ -101,8 +106,8 @@ export function NotRecognizedView({
         </div>
       </div>
 
-      {/* Forest illustration: full viewport width, anchored to bottom */}
-      <ForestIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[200px] w-full" />
+      {/* Forest illustration: full viewport width, anchored to bottom (above grain layer) */}
+      <ForestIllustration className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[200px] w-full" />
     </section>
   );
 }

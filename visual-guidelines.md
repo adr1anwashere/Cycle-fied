@@ -168,6 +168,18 @@ Illustrations are **simple vector shapes drawn inline as SVG** (no image files, 
 
 ---
 
+## 4.1 Texture
+
+- **Grain asset:** `public/textures/grain.svg` (200 x 200 px `feTurbulence` fractal noise converted to grayscale; never use `data:` URIs due to CSP).
+- **Placement:** Use as a tiled CSS background (`background-size: 200px`) on a single dedicated, `aria-hidden="true"`, `pointer-events-none` layer at the page-background level (`z-0`), below all content and illustrations. Never use a full-screen CSS or SVG filter.
+- **Opacity limit:** **4-6%** (0.04-0.06). Keep it barely perceptible — soft depth, not noise.
+- **Where allowed:** Full-bleed gradient backgrounds only (Home sky-to-mint gradient, Recap `--sky-soft` wash, Not-recognized gradient).
+- **Where NOT allowed:** Result screen (white), cards, pills, buttons, inputs, photos, or the hills' dark foreground band (`#1F5C58`).
+- **Hills and mountains:** Each layer may use a subtle vertical gradient and a faint 1 px white ridge line (`stroke-opacity` ~0.6 back, ~0.5 middle, ~0.4 front).
+- **Removal rule:** Remove the grain layer immediately if it hurts text legibility, mobile performance, or screen-recording / video compression quality.
+
+---
+
 ## 5. Screen layouts
 
 Design at **390 x 844** first. Use fluid widths so 360 px phones and larger screens also work, centered in a max-width column of about 480 px on desktop.

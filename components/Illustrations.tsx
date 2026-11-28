@@ -4,7 +4,8 @@ interface IllustrationProps {
 
 /**
  * HillsIllustration — paths from ui-upgrade.md spec (viewBox 0 0 1280 180).
- * Three smooth rolling hill layers, no triangular trees, flat dark band at bottom.
+ * Three smooth rolling hill layers with subtle vertical gradients and faint
+ * 1px white ridge lines, plus a flat dark band at the bottom.
  * preserveAspectRatio="xMidYMax slice" anchors to the bottom edge at all widths.
  */
 export function HillsIllustration({ className = "" }: IllustrationProps) {
@@ -16,21 +17,60 @@ export function HillsIllustration({ className = "" }: IllustrationProps) {
       aria-hidden="true"
       className={className}
     >
+      <defs>
+        <linearGradient id="hill-grad-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#E2F8DD" />
+          <stop offset="100%" stopColor="#CDEFC8" />
+        </linearGradient>
+        <linearGradient id="hill-grad-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#A9E4B6" />
+          <stop offset="100%" stopColor="#8FD6A0" />
+        </linearGradient>
+        <linearGradient id="hill-grad-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#62BC94" />
+          <stop offset="100%" stopColor="#4FA77F" />
+        </linearGradient>
+      </defs>
+
       {/* Back layer */}
       <path
         d="M0 70 C160 30 320 60 520 74 C720 88 900 40 1280 52 L1280 180 L0 180Z"
-        fill="var(--hill-1)"
+        fill="url(#hill-grad-back)"
       />
+      <path
+        d="M0 70 C160 30 320 60 520 74 C720 88 900 40 1280 52"
+        stroke="white"
+        strokeOpacity="0.6"
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
+      />
+
       {/* Middle layer */}
       <path
         d="M0 108 C180 84 360 100 560 108 C780 118 1000 90 1280 98 L1280 180 L0 180Z"
-        fill="var(--hill-2)"
+        fill="url(#hill-grad-mid)"
       />
+      <path
+        d="M0 108 C180 84 360 100 560 108 C780 118 1000 90 1280 98"
+        stroke="white"
+        strokeOpacity="0.5"
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
+      />
+
       {/* Front layer */}
       <path
         d="M0 140 C200 124 420 136 640 140 C860 144 1060 128 1280 132 L1280 180 L0 180Z"
-        fill="var(--hill-3)"
+        fill="url(#hill-grad-front)"
       />
+      <path
+        d="M0 140 C200 124 420 136 640 140 C860 144 1060 128 1280 132"
+        stroke="white"
+        strokeOpacity="0.4"
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
+      />
+
       {/* Flat dark band — 22px tall at y=158 */}
       <rect x="0" y="158" width="1280" height="22" fill="#1F5C58" />
     </svg>
@@ -71,14 +111,41 @@ export function ForestIllustration({ className = "" }: IllustrationProps) {
       aria-hidden="true"
       className={className}
     >
+      <defs>
+        <linearGradient id="forest-grad-back" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#E2F8DD" />
+          <stop offset="100%" stopColor="#CDEFC8" />
+        </linearGradient>
+        <linearGradient id="forest-grad-mid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#A9E4B6" />
+          <stop offset="100%" stopColor="#8FD6A0" />
+        </linearGradient>
+      </defs>
+
       <path
         d="M0 120L76 58L158 122L248 44L332 114L390 76V200H0V120Z"
-        fill="var(--hill-1)"
+        fill="url(#forest-grad-back)"
       />
       <path
-        d="M0 148L98 92L190 148L290 86L390 142V200H0V148Z"
-        fill="var(--hill-2)"
+        d="M0 120L76 58L158 122L248 44L332 114L390 76"
+        stroke="white"
+        strokeOpacity="0.6"
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
       />
+
+      <path
+        d="M0 148L98 92L190 148L290 86L390 142V200H0V148Z"
+        fill="url(#forest-grad-mid)"
+      />
+      <path
+        d="M0 148L98 92L190 148L290 86L390 142"
+        stroke="white"
+        strokeOpacity="0.5"
+        strokeWidth="1"
+        vectorEffect="non-scaling-stroke"
+      />
+
       <path
         d="M0 176L18 150L36 176L56 146L76 176L330 176L350 148L370 176L390 156V200H0V176Z"
         fill="var(--forest)"

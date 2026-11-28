@@ -7,7 +7,7 @@
 ## 1. Project & Hosting
 - **GitHub Repo:** `https://github.com/adr1anwashere/Cycle-fied` (verify public visibility & MIT `LICENSE`)
 - **Assigned Vercel Address:** `https://cycle-fied.vercel.app` (claimed 2026-11-28)
-- **Live Status:** Starter page deployed (Phase 1)
+- **Live Status:** Deployed & verified `200` on 2026-11-28 (commit `f2df575`)
 
 ---
 
@@ -61,7 +61,8 @@
 ---
 
 ## 8. Rollback Steps
-*(Documented in Phase 9 after first Vercel deployment)*
+1. **Instant Rollback (code):** Open Vercel → **Deployments**, find the previous working deployment, click **`•••` → Instant Rollback** (or **Promote to Production**).
+2. **Emergency Kill Switch (quota/abuse):** Open Vercel → **Settings → Environment Variables**, set `SERVICE_PAUSED` to `true`, and click **Redeploy**. `/api/analyze` will immediately return `503` with *"Cyclefied is paused right now. Please check back later."* Set it back to `false` and **Redeploy** to resume.
 
 ---
 

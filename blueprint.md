@@ -487,7 +487,7 @@ One paragraph with:
 
 | Phase | Gate passed | Date | Commit/tag |
 |---|---|---|---|
-| 0 Foundations | [ ] | | |
+| 0 Foundations | [x] | 2026-11-28 | |
 | 1 Scaffold and CI | [ ] | | |
 | 2 AI service layer | [ ] | | |
 | 3 Capture flow | [ ] | | |

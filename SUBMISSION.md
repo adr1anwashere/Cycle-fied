@@ -37,6 +37,33 @@ People throw away repairable, donatable, or recyclable items because discard dec
 | Time | What to show |
 |---|---|
 | **0:00–0:20** | **The problem:** Standing at the trash can with an old item in hand—in 3 seconds it usually ends up in the bin because figuring out repair/donate/recycle options takes too much effort. |
-| **0:20–1:40** | **Live phone demo (`https://cycle-fied.vercel.app`):** Scan 3 items with 3 different outcomes from our eval set (e.g., **leather jacket → Donate**, **plastic bottle → Recycle**, **chipped mug → Trash**), tap **Find donation centers near me** / **Find recycling drop-off near me**, and tap the **counter circle** to show the donut recap rising. |
+| **0:20–1:40** | **Live phone demo (`https://cycle-fied.vercel.app`):** Scan 3 items with 3 different outcomes from our eval set (e.g., **leather jacket → Donate**, **batteries or frayed cable → Recycle**, **chipped mug → Trash**), tap **Find donation centers** / **Find a drop-off**, and tap the **counter circle** to show the **Your impact** donut recap rising. |
 | **1:40–2:15** | **The proof:** Show one clean slide with the Phase 10 numbers (**89%** steer-away, **87%** quality, **1.92 s** median, **93%** reliability, **5/5** unaided). |
 | **2:15–2:45** | **How it's built & what's next:** Next.js + server-only Gemini Vision + Zod validation + device-only storage, and next steps (local rules, community totals, action follow-up). |
+
+---
+
+## 4. Word-for-Word Video Recording Script (~2:30)
+
+> **Recording tip:** Open `https://cycle-fied.vercel.app` on your phone (fresh or reset history so the counter starts low, e.g., `0`), place the 3 items nearby on a clean surface (**leather jacket**, **AA batteries or frayed charging cable**, and **chipped ceramic mug**), and read at a natural, unhurried pace (~130 words/minute). Rehearse twice before recording.
+
+### 0:00–0:20 — The Problem (Show: You holding an item over a bin, or open on Home screen)
+> "We've all stood over a trash can with something old in our hand—an old jacket, a chipped mug, a tangled cable—knowing it probably shouldn't go in the bin, yet tossing it anyway. Not because we don't care, but because discard decisions happen in three seconds, and nobody wants to dig through ten city recycling pages just to figure out one item."
+
+### 0:20–0:35 — Introducing Cyclefied (Show: Phone screen on Home — `"Don't throw it yet."`)
+> "I built **Cyclefied** to meet people in that exact three-second moment. No accounts, no logins, completely free. You take a photo of an item, and in under two seconds Cyclefied gives you **one clear action**—Repair, Donate, Sell, Recycle, or Trash—plus a place nearby to actually take it."
+
+### 0:35–1:00 — Scan 1: Donate (Show: Tap `"Take or upload a photo"` → snap leather jacket → `"Check what to do"` → Result `Donate` → tap `"Find donation centers"`)
+> "Let's try three real items. First, a worn leather jacket. Notice how the background steps down into green as we move from picking a photo to the answer—and Cyclefied says **Donate**: it's still wearable, with **Sell** as a quieter fallback. One tap on **Find donation centers** opens a pre-filled map search right on the phone, and notice the counter badge at the top right ticked up by one."
+
+### 1:00–1:20 — Scan 2: Safe Hazardous Disposal / Recycle (Show: Back / `"Try another item"` → snap AA batteries or frayed cable → Result `Recycle`)
+> "Second item: dead AA batteries [or: a frayed charging cable]. Instead of letting people accidentally toss a fire or toxic hazard into regular trash or curbside recycling, Cyclefied recommends **Recycle** and explains why—to take it to a specialized battery [or e-waste] drop-off facility—along with a **Find a drop-off** button."
+
+### 1:20–1:40 — Scan 3: Trash + Counter Recap (Show: Snap chipped mug → Result `Trash` → tap counter circle to open `"Your impact"`)
+> "Third: a ceramic mug with a sharp chipped rim. Here, Cyclefied honestly recommends **Trash** because it isn't safe to donate or easy to recycle—with no unnecessary map button, and the kept-out counter stays unchanged. Tapping the counter opens **Your impact**, showing a breakdown of everything kept out of the trash, saved only on your device."
+
+### 1:40–2:10 — Real Evaluation Proof (Show: Clean slide with Phase 10 metrics)
+> "To test whether those answers actually hold up, I evaluated Cyclefied across 30 real household and hazardous items and observed five people using it without instructions. **89%** of recognized items were steered away from the trash, **87%** of all responses rated *reasonable* against a written rubric, median answer time was **1.92 seconds**, **93%** completed cleanly without transient errors, and **5 out of 5** testers finished a scan unaided."
+
+### 2:10–2:35 — Architecture & What’s Next (Show: Clean architecture/next-steps slide, or back on live app)
+> "Under the hood, it runs on Next.js and Vercel with photos resized on the phone before hitting a server-only route powered by Gemini Vision, strict Zod schema validation, magic-byte checks, and zero photo storage. Next, I want to add optional local city rules and a quick check-in asking whether people followed through—turning good intentions into measurable waste kept out of landfills. Thank you for watching."

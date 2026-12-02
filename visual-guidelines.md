@@ -254,8 +254,28 @@ Suggested CSS variables (adapt to the Tailwind theme):
 ```
 
 - Use `next/font` to load Nunito. Do not link the font from a `<link>` tag at runtime.
-- Build reusable components: `CounterCircle`, `RecapView`, `DonutChart`, `OutcomeIcon`, `HillsIllustration`, `WaveIllustration`, `ForestIllustration`, `PrimaryButton`, `Chip`.
+- Build reusable components: `PageShell`, `CreamCard`, `PhotoFrame`, `CounterCircle`, `RecapView`, `DonutChart`, `OutcomeIcon`, `HillsIllustration`, `OutcomeLegend`, `OrYouCouldLine`, `BackButton`.
 - Map outcomes to colors, icons, and labels in **one** file (`lib/outcomes.ts`), so the card, legend, and donut can never disagree.
+
+---
+
+## 8.1 Unified UI v2 System (overrides earlier section drafts where different)
+
+- **Tokens (`app/globals.css`):** Cream card fill `--paper-card: rgba(255, 253, 248, 0.94)` (radius 24 px, `--shadow-card: 0 2px 12px rgba(31, 42, 90, 0.10)`, no border); photo frame `#FFFFFF` (padding 14 px desktop / 10 px phones, radius 6 px, `--shadow-photo: 0 6px 18px rgba(31, 42, 90, 0.16)`, tilt `-1.2deg` desktop / `-1deg` phones); secondary button border `--btn-secondary-border: #d5ded7`; grain opacity `--grain-opacity: 0.05`.
+- **Single illustration (`HillsIllustration`):** One parameterized component (`viewBox="0 0 1280 180"`, `preserveAspectRatio="xMidYMax slice"`, `layers` and `height` props) used across all screens instead of waves or triangles. Base heights: Home 220 px desktop / 150 px phone; all other screens 140 px desktop / 110 px phone.
+- **Header grid (`PageShell`):** One `1040 px` centered container on every screen (logo or `Back` with chevron left, `CounterCircle` right) with 20 px side padding on phones and 28 px on desktop so the counter circle never shifts between screens.
+- **Screen layouts (v2 Phase 2):** Ready to check, Loading, and Result share the two-column desktop grid (`480 px` left sticky `PhotoFrame` + `1fr` right `CreamCard`, `56 px` gap) and `170 px` framed photo height on phones so photos never jump across states. Not recognized and error states use the centered `520 px` column (`96 px` thumbnail + heading above a `CreamCard` holding tips/message, primary action, optional secondary action, and disclaimer; no `"?"` icon and no `"Start over"` button).
+- **Map button labels (`lib/mapLinks.ts`):** Donate `"Find donation centers"`, Repair `"Find repair shops"`, Recycle `"Find a drop-off"`, Sell `"Find places to sell"` (search URLs unchanged).
+- **Your impact screen (v2 Phase 3):** Built on `PageShell` (Back only, no counter circle). Phone headline breaks cleanly as `"N items kept out / of the trash"` (`28 px` Fraunces; `40 px` desktop); `DonutChart` (`130 px` phone beside breakdown, `180 px` desktop above breakdown), four plain outcome rows (zero rows dimmed to 50% opacity), Fraunces percentage stat (`30 px` / `36 px`), `CreamCard` recent list (~3 rows phone / ~5 rows desktop with ellipsis truncation and display-only capitalization), and quiet underlined `"Reset my count"` text button with confirmation inside a `CreamCard`.
+- **Green descent (v2 Phase 4):** Stacked background and hill layers in `DescentBackdrop` cross-fade via opacity (`250 ms`, instant under `prefers-reduced-motion`) across screens while keeping 5% grain and unchanged `themeColor`:
+  - **Home:** sky gradient (`#8FD3F4 -> #BFE9DB -> #DDF3D5`), all four hill layers, navy header ink (`8.00:1`+), teal `CounterCircle` ring.
+  - **Ready to check / Loading:** `#8FD6A0`, `front` (`#4FA77F`) + `band` (`#1F5C58`) layers only, navy header ink (`8.00:1`), navy `CounterCircle` ring.
+  - **Result / Not recognized / Error:** `#4FA77F`, one dark `#1F5C58` rolling layer + band, navy >= 16 px bold header/title ink (`4.66:1`), navy `CounterCircle` ring (`4.66:1`).
+  - **Your impact:** `#1F5C58`, no hills, cream `#FFFDF8` Back/headline (`7.57:1`), `#9ED99B` eyebrow (`4.71:1`), all body/actions/footnote on `CreamCard` (`12.42:1`+).
+- **Cards rule & pill rule:** Body text, buttons, eyebrows, and data live on `CreamCard` surfaces. Pills are reserved for interactive controls (`Primary` 54–56 px, `Secondary` 50–54 px, sample tiles); informational UI uses `OutcomeLegend` (10 px colored dot + 13 px bold navy label on one line, 12 px phone / 18 px desktop gaps), `OrYouCouldLine` (10 px dot + plain text), and a bare `12 px` privacy line with `LockIcon`.
+- **Photos:** Always render with `object-fit: cover` inside `PhotoFrame` across Ready, Loading, and Result so photos never letterbox or jump.
+- **Texture:** `public/textures/grain.svg` tiled at `200 px`, `0.05` opacity behind page backgrounds only — never on cards, buttons, photos, counter circle, or `#1F5C58` band.
+- **Typography:** `Fraunces` (`--font-display`) strictly for Home hero (`"Don't throw / it yet."` with explicit break, 60 px desktop / 44 px phone), Cyclefied wordmark, Result outcome word (64 / 48 px), Your impact headline, donut center number, and big stat percentage; `text-wrap: balance` on multi-line headings and Home intro.
 
 ---
 

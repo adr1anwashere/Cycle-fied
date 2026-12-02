@@ -25,25 +25,25 @@ export function getActionLink(
   switch (recommendation) {
     case "donate":
       return {
-        label: "Find donation centers near me",
+        label: "Find donation centers",
         url: `${MAPS_BASE}${encodeURIComponent("charity thrift store donation drop-off near me")}`,
       };
     case "repair": {
       const hint = cleanQueryPart(searchHint, "repair shop");
       return {
-        label: "Find repair places near me",
+        label: "Find repair shops",
         url: `${MAPS_BASE}${encodeURIComponent(`${hint} near me`)}`,
       };
     }
     case "recycle":
       return {
-        label: "Find recycling drop-off near me",
+        label: "Find a drop-off",
         url: `${MAPS_BASE}${encodeURIComponent("recycling drop-off near me")}`,
       };
     case "sell": {
       const cleanItem = cleanQueryPart(item, "used item");
       return {
-        label: "Find where to sell this",
+        label: "Find places to sell",
         url: `${WEB_SEARCH_BASE}${encodeURIComponent(`where to sell used ${cleanItem}`)}`,
       };
     }

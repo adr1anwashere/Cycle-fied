@@ -132,3 +132,56 @@ Presentation and UX improvements only. API, prompt, schema, history and eval are
 
 ### Off-limits files — confirmed untouched
 `app/api/analyze`, `lib/prompt.ts`, `lib/schema.ts`, `lib/gemini.ts`, `lib/history.ts`, `package.json`, `package-lock.json`, `eval/`
+
+---
+
+## UI v2 — Phase 1: Foundation and Home (2026-12-02, branch `v2-foundation`, tag `v1.1.0-pre-v2-foundation`)
+
+UI v2, presentation plus approved copy changes. API, prompt, schema, history, and eval untouched; eval not re-run. Sample scans are not counted.
+
+### What changed
+- **Tokens & shared primitives (`app/globals.css`, `components/PageShell.tsx`, `components/ui.tsx`, `components/Icons.tsx`):** Added v2 cream card (`--paper-card`), shadow (`--shadow-card`, `--shadow-photo`), secondary border (`--btn-secondary-border`), hill gradient stops, and `--grain-opacity: 0.05`. Added reusable `PageShell` (1040 px header grid, 20 px phone side padding, sky-to-mint gradient, 5% grain layer, unified hills), `CreamCard`, `PhotoFrame`, `OutcomeLegend`, `OrYouCouldLine`, `BackButton`, `BrandHeaderMark`, and `LockIcon`.
+- **Unified hills (`components/Illustrations.tsx`):** Replaced `WaveIllustration` and `ForestIllustration` with parameterized `HillsIllustration` (`layers` + `height` props: `home` 150/220 px, `screen` 110/140 px) and wired it into `PhotoPicker`, `ResultCard`, `NotRecognizedView`, and `RecapView`.
+- **Home rebuilt (`components/PhotoPicker.tsx`, `lib/samples.ts`):** Removed eyebrow and "How it works" pills, updated hero break (`"Don’t throw / it yet."`) and intro copy, placed privacy note directly under the single-line `OutcomeLegend` with `LockIcon`, moved sample tiles (`Sneakers`, `Glass jar`, `Frayed cable`) into a `CreamCard`.
+
+### Sample photos (`public/samples/`)
+- `sample-1.jpg` (**Sneakers**, `767×1024`, 103 KB): existing user sample from `tier1-ui`
+- `sample-2.jpg` (**Glass jar**, `480×640`, 21 KB): converted to JPEG from existing repo file `eval/images/22_Glass jar.png` (pending founder license/resolution confirmation)
+- `sample-3.jpg` (**Frayed cable**, `742×413`, 16 KB): existing user sample from `tier1-ui`
+
+### Checkpoint 1 status (automated checks pending confirmation below)
+- Clean `npm run lint && npm run typecheck && npm test -- --run && npm run build` + `git diff --stat`: recorded after completion.
+
+---
+
+## UI v2 — Phase 2: Ready to check, Result, Not recognized (2026-12-02, branch `v2-screens`, tag `v1.1.0-pre-v2-screens`)
+
+UI v2, presentation plus approved copy changes (`lib/mapLinks.ts` button labels and matching unit test assertions). API, prompt, schema, history, and eval untouched; eval not re-run. Sample scans are not counted.
+
+### What changed
+- **Ready to check & Loading (`components/PhotoPicker.tsx`):** Rebuilt on `PageShell` + `PhotoFrame` (`170 px` phones, `390 px` desktop, tilted white frame) + `CreamCard` in the shared `480 px / 1fr` desktop grid so the photo never jumps from Ready -> Loading -> Result. Updated Ready copy (*"We’ll suggest..."*).
+- **Error states (`components/PhotoPicker.tsx`):** Unified into the centered `520 px` `PageShell` + `CreamCard` layout matching Not recognized.
+- **Result (`components/ResultCard.tsx`):** Wrapped in `PageShell` with `PhotoFrame`, `CreamCard` (`16×18 px` phone padding so header, photo, outcome, reason, fallback, and both buttons fit at `390×844`), `OrYouCouldLine` (colored dot + plain text), `FindPlaceButton`, and secondary `"Try another item"` button.
+- **Not recognized (`components/NotRecognizedView.tsx`):** Rebuilt on `PageShell` with a centered `520 px` column, `96 px` thumbnail + heading (no `?` icon), and `CreamCard` carrying subtext, 3 tips, `"Try another photo"`, and disclaimer.
+- **Map button labels (`lib/mapLinks.ts`, `lib/__tests__/mapLinks.test.ts`, `components/FindPlaceButton.tsx`):** Updated labels to `"Find donation centers"`, `"Find repair shops"`, `"Find a drop-off"`, and `"Find places to sell"` (search URLs and query encoding unchanged) with single-line fit at `360 px`.
+
+---
+
+## UI v2 — Phase 3: Your impact (2026-12-02, branch `v2-impact`, tag `v1.1.0-pre-v2-impact`)
+
+UI v2, presentation only. API, prompt, schema, history (`lib/history.ts`), and eval untouched; eval not re-run.
+
+### What changed
+- **`DonutChart` (`components/DonutChart.tsx`):** Sized to `130 px` on phones (`32 px` Fraunces number) and `180 px` on desktop (`42 px` Fraunces number), keeping `#E3EEE8` empty ring and segment gap math intact.
+- **Your impact (`components/RecapView.tsx`):** Rebuilt on `PageShell` (`480 px / 1fr` desktop grid, `48 px` gap), clean phone headline break (`"N items kept out / of the trash"`), left `CreamCard` with donut beside plain breakdown rows on phones (zero rows dimmed to 50%) and Fraunces percentage stat, right `CreamCard` `"RECENTLY KEPT OUT"` list (3 rows visible phone, 5 desktop, ellipsis truncation + display-only capitalization), and quiet underlined `"Reset my count"` text button preserving the confirmation step.
+
+---
+
+## UI v2 — Phase 4: Green descent (2026-12-02, branch `v2-descent`, tag `v1.1.0-pre-v2-descent`)
+
+UI v2, presentation only. API, prompt, schema, history, and eval untouched; eval not re-run. Browser `themeColor` untouched.
+
+### What changed
+- **Cross-fade backdrop (`components/DescentBackdrop.tsx`, `app/globals.css`, `components/PageShell.tsx`):** Added four stacked full-bleed background layers (`sky gradient` → `#8FD6A0` → `#4FA77F` → `#1F5C58`) plus stacked `HillsIllustration` layers (`all 4` → `front + band` → `forest + band` → `none`) with `250 ms` opacity cross-fade (`prefers-reduced-motion` switches instantly) and 5% page grain.
+- **Forest hill layer (`components/Illustrations.tsx`):** Added `forest` rolling `#1F5C58` curve with faint ridge line for Result and Not recognized over `#4FA77F`.
+- **Counter ring & contrast (`components/CounterCircle.tsx`, `components/ResultCard.tsx`, `components/NotRecognizedView.tsx`, `components/RecapView.tsx`, `components/PhotoPicker.tsx`):** Switched green-screen `CounterCircle` ring to navy (`#1F2A5A`: `8.00:1` on `#8FD6A0`, `4.66:1` on `#4FA77F`), updated Your impact header to `#FFFDF8` (`7.57:1`) and eyebrow to `#9ED99B` (`4.71:1`), and placed Reset/footnote in a `CreamCard` so only Back, eyebrow, and title sit on dark `#1F5C58`.

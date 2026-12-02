@@ -12,14 +12,14 @@ export const SAMPLES: SamplePhoto[] = [
   {
     id: "sample-1",
     path: "/samples/sample-1.jpg",
-    label: "Worn sneakers",
+    label: "Sneakers",
     alt: "A pair of worn white suede sneakers on a tiled floor",
   },
   {
     id: "sample-2",
     path: "/samples/sample-2.jpg",
-    label: "Fallen leaf",
-    alt: "A red autumn maple leaf lying on stone pavement",
+    label: "Glass jar",
+    alt: "An empty clear glass jar against a plain background",
   },
   {
     id: "sample-3",

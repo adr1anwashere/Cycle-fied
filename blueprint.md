@@ -501,5 +501,5 @@ One paragraph with:
 | 11 Submission | [ ] | | |
 | UI v2 — Phase 1: Foundation & Home | [x] | 2026-12-02 | `v2-foundation` (`450f720`, awaiting visual QA & PR merge) |
 | UI v2 — Phase 2: Ready, Result, Not recognized | [x] | 2026-12-02 | `v2-screens` (`bb46381`, awaiting visual QA & PR merge) |
-| UI v2 — Phase 3: Your impact | [x] | 2026-12-02 | `v2-impact` (awaiting visual QA & PR merge) |
-| UI v2 — Phase 4: Green descent (optional) | [ ] | | |
+| UI v2 — Phase 3: Your impact | [x] | 2026-12-02 | `v2-impact` (`978285f`, awaiting visual QA & PR merge) |
+| UI v2 — Phase 4: Green descent (optional) | [x] | 2026-12-02 | `v2-descent` (awaiting visual QA & decision gate) |

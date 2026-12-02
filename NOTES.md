@@ -174,3 +174,14 @@ UI v2, presentation only. API, prompt, schema, history (`lib/history.ts`), and e
 ### What changed
 - **`DonutChart` (`components/DonutChart.tsx`):** Sized to `130 px` on phones (`32 px` Fraunces number) and `180 px` on desktop (`42 px` Fraunces number), keeping `#E3EEE8` empty ring and segment gap math intact.
 - **Your impact (`components/RecapView.tsx`):** Rebuilt on `PageShell` (`480 px / 1fr` desktop grid, `48 px` gap), clean phone headline break (`"N items kept out / of the trash"`), left `CreamCard` with donut beside plain breakdown rows on phones (zero rows dimmed to 50%) and Fraunces percentage stat, right `CreamCard` `"RECENTLY KEPT OUT"` list (3 rows visible phone, 5 desktop, ellipsis truncation + display-only capitalization), and quiet underlined `"Reset my count"` text button preserving the confirmation step.
+
+---
+
+## UI v2 — Phase 4: Green descent (2026-12-02, branch `v2-descent`, tag `v1.1.0-pre-v2-descent`)
+
+UI v2, presentation only. API, prompt, schema, history, and eval untouched; eval not re-run. Browser `themeColor` untouched.
+
+### What changed
+- **Cross-fade backdrop (`components/DescentBackdrop.tsx`, `app/globals.css`, `components/PageShell.tsx`):** Added four stacked full-bleed background layers (`sky gradient` → `#8FD6A0` → `#4FA77F` → `#1F5C58`) plus stacked `HillsIllustration` layers (`all 4` → `front + band` → `forest + band` → `none`) with `250 ms` opacity cross-fade (`prefers-reduced-motion` switches instantly) and 5% page grain.
+- **Forest hill layer (`components/Illustrations.tsx`):** Added `forest` rolling `#1F5C58` curve with faint ridge line for Result and Not recognized over `#4FA77F`.
+- **Counter ring & contrast (`components/CounterCircle.tsx`, `components/ResultCard.tsx`, `components/NotRecognizedView.tsx`, `components/RecapView.tsx`, `components/PhotoPicker.tsx`):** Switched green-screen `CounterCircle` ring to navy (`#1F2A5A`: `8.00:1` on `#8FD6A0`, `4.66:1` on `#4FA77F`), updated Your impact header to `#FFFDF8` (`7.57:1`) and eyebrow to `#9ED99B` (`4.71:1`), and placed Reset/footnote in a `CreamCard` so only Back, eyebrow, and title sit on dark `#1F5C58`.

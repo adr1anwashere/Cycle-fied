@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-export type HillLayer = "back" | "middle" | "front" | "band";
+export type HillLayer = "back" | "middle" | "front" | "forest" | "band";
 
 export const ALL_HILL_LAYERS: readonly HillLayer[] = [
   "back",
@@ -111,6 +111,22 @@ export function HillsIllustration({
             d="M0 140 C200 124 420 136 640 140 C860 144 1060 128 1280 132"
             stroke="white"
             strokeOpacity="0.4"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+        </>
+      )}
+
+      {show.has("forest") && (
+        <>
+          <path
+            d="M0 140 C200 124 420 136 640 140 C860 144 1060 128 1280 132 L1280 180 L0 180Z"
+            fill="var(--forest)"
+          />
+          <path
+            d="M0 140 C200 124 420 136 640 140 C860 144 1060 128 1280 132"
+            stroke="white"
+            strokeOpacity="0.35"
             strokeWidth="1"
             vectorEffect="non-scaling-stroke"
           />

@@ -23,6 +23,8 @@
   --hill-front-top: #62bc94;
   --hill-front-bottom: #4fa77f;
   --forest: #1f5c58;
+  --cream-ink: #fffdf8;
+  --eyebrow-green: #9ed99b;
   --paper-card: rgba(255, 253, 248, 0.94);
   --btn-secondary-border: #d5ded7;
   --grain-opacity: 0.05;
@@ -66,6 +68,10 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .descent-layer {
+    transition: opacity 250ms ease-out;
+  }
+
   .shimmer-sweep {
     animation: shimmerSweep 1.6s ease-in-out infinite;
   }

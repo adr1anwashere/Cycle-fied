@@ -42,7 +42,9 @@ export function ResultCard({
   return (
     <PageShell
       headerLeft={<BackButton onClick={onReset} />}
-      headerRight={<CounterCircle kept={keptCount} onClick={onOpenRecap} />}
+      headerRight={
+        <CounterCircle kept={keptCount} onClick={onOpenRecap} ringTone="ink" />
+      }
       hillsHeight="screen"
     >
       {/*

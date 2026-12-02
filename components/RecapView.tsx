@@ -39,16 +39,18 @@ export function RecapView({
 
   return (
     <PageShell
-      headerLeft={<BackButton onClick={onBack} />}
-      hillsHeight="screen"
+      headerLeft={
+        <BackButton onClick={onBack} className="text-[var(--cream-ink)]" />
+      }
+      hillsHeight="impact"
       contentClassName="pt-4 md:pt-6"
     >
-      {/* Screen heading — allowed directly on page background (§3.3) */}
+      {/* Screen heading on dark forest #1F5C58 — cream title + mint eyebrow (§3.9, §6 Phase 4) */}
       <div className="flex flex-col gap-1.5">
-        <span className="text-[12px] font-extrabold uppercase tracking-[0.07em] text-[var(--brand)] md:text-[13px]">
+        <span className="text-[12px] font-extrabold uppercase tracking-[0.07em] text-[var(--eyebrow-green)] md:text-[13px]">
           Your impact
         </span>
-        <h2 className="font-display text-[28px] font-extrabold leading-[1.12] text-[var(--ink)] [text-wrap:balance] md:text-[40px]">
+        <h2 className="font-display text-[28px] font-extrabold leading-[1.12] text-[var(--cream-ink)] [text-wrap:balance] md:text-[40px]">
           {history.kept} {history.kept === 1 ? "item" : "items"} kept out{" "}
           <br className="md:hidden" />
           of the trash
@@ -157,7 +159,8 @@ export function RecapView({
             </CreamCard>
           )}
 
-          <div className="flex flex-col items-center gap-2 pt-1">
+          {/* Reset + device-only footnote inside CreamCard so nothing small sits on #1F5C58 */}
+          <CreamCard className="flex flex-col items-center gap-2 p-4">
             {history.scanned > 0 && (
               <>
                 {!confirmingReset ? (
@@ -195,7 +198,7 @@ export function RecapView({
             <p className="text-center text-[12px] leading-[1.4] text-[var(--ink-muted)]">
               Saved on this device only. Clearing your browser data resets it.
             </p>
-          </div>
+          </CreamCard>
         </div>
       </div>
     </PageShell>

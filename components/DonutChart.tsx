@@ -4,6 +4,8 @@ import { OUTCOME_META } from "@/lib/outcomes";
 interface DonutChartProps {
   kept: number;
   byOutcome: Record<KeptOutcome, number>;
+  /** Extra classes for positioning (e.g. mx-0 on phones when beside breakdown). */
+  className?: string;
 }
 
 const SIZE = 200;
@@ -11,7 +13,8 @@ const STROKE = 24;
 const RADIUS = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-export function DonutChart({ kept, byOutcome }: DonutChartProps) {
+/** Inline SVG donut chart: 130 px on phones, 180 px on desktop (ui-upgrade-v2.md §5.5). */
+export function DonutChart({ kept, byOutcome, className = "mx-auto" }: DonutChartProps) {
   const segments = computeDonutSegments(byOutcome, CIRCUMFERENCE, 4);
 
   const ariaLabel =
@@ -22,10 +25,12 @@ export function DonutChart({ kept, byOutcome }: DonutChartProps) {
         ).join(", ")}`;
 
   return (
-    <div className="relative mx-auto flex h-[200px] w-[200px] items-center justify-center">
+    <div
+      className={`relative flex h-[130px] w-[130px] shrink-0 items-center justify-center md:h-[180px] md:w-[180px] ${className}`.trim()}
+    >
       <svg
         viewBox={`0 0 ${SIZE} ${SIZE}`}
-        className="h-[200px] w-[200px] -rotate-90"
+        className="h-full w-full -rotate-90"
         role="img"
         aria-label={ariaLabel}
       >
@@ -55,10 +60,10 @@ export function DonutChart({ kept, byOutcome }: DonutChartProps) {
       </svg>
 
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-[44px] font-extrabold leading-none text-[var(--ink)]">
+        <span className="font-display text-[32px] font-extrabold leading-none text-[var(--ink)] md:text-[42px]">
           {kept}
         </span>
-        <span className="mt-1 text-[13px] font-bold text-[var(--ink-muted)]">
+        <span className="mt-1 text-[12px] font-bold text-[var(--ink-muted)] md:text-[13px]">
           kept out
         </span>
       </div>

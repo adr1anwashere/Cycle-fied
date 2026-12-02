@@ -164,3 +164,13 @@ UI v2, presentation plus approved copy changes (`lib/mapLinks.ts` button labels 
 - **Result (`components/ResultCard.tsx`):** Wrapped in `PageShell` with `PhotoFrame`, `CreamCard` (`16×18 px` phone padding so header, photo, outcome, reason, fallback, and both buttons fit at `390×844`), `OrYouCouldLine` (colored dot + plain text), `FindPlaceButton`, and secondary `"Try another item"` button.
 - **Not recognized (`components/NotRecognizedView.tsx`):** Rebuilt on `PageShell` with a centered `520 px` column, `96 px` thumbnail + heading (no `?` icon), and `CreamCard` carrying subtext, 3 tips, `"Try another photo"`, and disclaimer.
 - **Map button labels (`lib/mapLinks.ts`, `lib/__tests__/mapLinks.test.ts`, `components/FindPlaceButton.tsx`):** Updated labels to `"Find donation centers"`, `"Find repair shops"`, `"Find a drop-off"`, and `"Find places to sell"` (search URLs and query encoding unchanged) with single-line fit at `360 px`.
+
+---
+
+## UI v2 — Phase 3: Your impact (2026-12-02, branch `v2-impact`, tag `v1.1.0-pre-v2-impact`)
+
+UI v2, presentation only. API, prompt, schema, history (`lib/history.ts`), and eval untouched; eval not re-run.
+
+### What changed
+- **`DonutChart` (`components/DonutChart.tsx`):** Sized to `130 px` on phones (`32 px` Fraunces number) and `180 px` on desktop (`42 px` Fraunces number), keeping `#E3EEE8` empty ring and segment gap math intact.
+- **Your impact (`components/RecapView.tsx`):** Rebuilt on `PageShell` (`480 px / 1fr` desktop grid, `48 px` gap), clean phone headline break (`"N items kept out / of the trash"`), left `CreamCard` with donut beside plain breakdown rows on phones (zero rows dimmed to 50%) and Fraunces percentage stat, right `CreamCard` `"RECENTLY KEPT OUT"` list (3 rows visible phone, 5 desktop, ellipsis truncation + display-only capitalization), and quiet underlined `"Reset my count"` text button preserving the confirmation step.

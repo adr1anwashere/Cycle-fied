@@ -4,7 +4,7 @@ import {
   ChevronLeftIcon,
   HelpCircleIcon,
 } from "@/components/Icons";
-import { ForestIllustration } from "@/components/Illustrations";
+import { HillsIllustration } from "@/components/Illustrations";
 
 interface NotRecognizedViewProps {
   /** Preview URL of the analyzed photo — shown as a small thumbnail */
@@ -35,7 +35,7 @@ export function NotRecognizedView({
       {/* Subtle grain texture on the page background only */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[var(--grain-opacity)]"
       />
       <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-5 px-7 py-6">
         <header className="flex items-center justify-between">
@@ -100,14 +100,17 @@ export function NotRecognizedView({
           >
             Try another photo
           </button>
-          <p className="pb-[200px] text-center text-[12px] leading-[1.4] text-[var(--ink-muted)] md:pb-6">
+          <p className="pb-[130px] text-center text-[12px] leading-[1.4] text-[var(--ink-muted)] md:pb-[156px]">
             AI can be wrong. Check local rules.
           </p>
         </div>
       </div>
 
-      {/* Forest illustration: full viewport width, anchored to bottom (above grain layer) */}
-      <ForestIllustration className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[200px] w-full" />
+      {/* Unified rolling hills: full viewport width, anchored to bottom (above grain layer) */}
+      <HillsIllustration
+        height="screen"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] w-full"
+      />
     </section>
   );
 }

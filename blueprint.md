@@ -499,3 +499,7 @@ One paragraph with:
 | 9 Deployment | [x] | 2026-11-28 | v1.0.0-rc1 |
 | 10 Evaluation | [x] | 2026-11-28 | phase-10-complete |
 | 11 Submission | [ ] | | |
+| UI v2 — Phase 1: Foundation & Home | [x] | 2026-12-02 | `v2-foundation` (awaiting visual QA & PR merge) |
+| UI v2 — Phase 2: Ready, Result, Not recognized | [ ] | | |
+| UI v2 — Phase 3: Your impact | [ ] | | |
+| UI v2 — Phase 4: Green descent (optional) | [ ] | | |

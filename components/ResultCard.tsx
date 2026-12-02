@@ -1,7 +1,7 @@
 import { CounterCircle } from "@/components/CounterCircle";
 import { FindPlaceButton } from "@/components/FindPlaceButton";
 import { ChevronLeftIcon, OutcomeIcon } from "@/components/Icons";
-import { WaveIllustration } from "@/components/Illustrations";
+import { HillsIllustration } from "@/components/Illustrations";
 import { OUTCOME_META } from "@/lib/outcomes";
 import type { AnalyzeResult } from "@/lib/schema";
 
@@ -33,12 +33,12 @@ export function ResultCard({
   const fallback = OUTCOME_META[result.fallback];
 
   return (
-    // Full-bleed white section — edge to edge on all widths.
-    <section className="relative w-full overflow-hidden bg-[var(--surface)]">
+    // Full-bleed white section — edge to edge on all widths (Phase 2 upgrades full screen).
+    <section className="relative min-h-dvh w-full overflow-hidden bg-[var(--surface)]">
 
       {/* Shared header — single column, always above the two-column body */}
-      <div className="mx-auto w-full max-w-[1040px] px-7 pt-6">
-        <header className="flex items-center justify-between">
+      <div className="mx-auto w-full max-w-[1040px] px-5 pt-6 md:px-7">
+        <header className="flex min-h-[48px] items-center justify-between">
           <button
             type="button"
             onClick={onReset}
@@ -56,7 +56,7 @@ export function ResultCard({
         Left: sticky photo (cover, max 440px tall).
         Right: item info, outcome, reason, fallback, action buttons.
       */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-7 pb-6 pt-4 md:flex-row md:items-start md:gap-10">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-5 pb-6 pt-4 md:flex-row md:items-start md:gap-10 md:px-7 md:pb-[156px]">
 
         {/* ── LEFT: photo (sticky on desktop) ── */}
         <div className="w-full md:sticky md:top-6 md:max-w-[480px] md:shrink-0">
@@ -148,11 +148,11 @@ export function ResultCard({
         </div>
       </div>
 
-      {/*
-        Wave: full-bleed, ~150px tall, two flat layers (#CFEFFA, #E4F6F1).
-        On desktop the action block is not at the bottom, so wave is hidden on md+.
-      */}
-      <WaveIllustration className="pointer-events-none absolute inset-x-0 bottom-0 h-[150px] w-full md:hidden" />
+      {/* Unified rolling hills — full-bleed, 110 px phone / 140 px desktop. */}
+      <HillsIllustration
+        height="screen"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] w-full"
+      />
     </section>
   );
 }

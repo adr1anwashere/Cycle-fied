@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { DonutChart } from "@/components/DonutChart";
 import { ChevronLeftIcon } from "@/components/Icons";
+import { HillsIllustration } from "@/components/Illustrations";
 import {
   getSteeredAwayPercent,
   KEPT_OUTCOMES,
@@ -31,9 +32,9 @@ export function RecapView({
       {/* Subtle grain texture on the page background only */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[var(--grain-opacity)]"
       />
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col justify-between px-7 py-6 md:max-w-[880px]">
+      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col justify-between px-5 pb-[130px] pt-6 md:max-w-[880px] md:px-7 md:pb-[160px]">
         <div className="flex flex-col gap-5">
           <header className="flex items-center justify-between">
             <button
@@ -181,6 +182,11 @@ export function RecapView({
           </p>
         </div>
       </div>
+
+      <HillsIllustration
+        height="screen"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] w-full"
+      />
     </section>
   );
 }

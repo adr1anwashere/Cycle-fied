@@ -132,3 +132,22 @@ Presentation and UX improvements only. API, prompt, schema, history and eval are
 
 ### Off-limits files — confirmed untouched
 `app/api/analyze`, `lib/prompt.ts`, `lib/schema.ts`, `lib/gemini.ts`, `lib/history.ts`, `package.json`, `package-lock.json`, `eval/`
+
+---
+
+## UI v2 — Phase 1: Foundation and Home (2026-12-02, branch `v2-foundation`, tag `v1.1.0-pre-v2-foundation`)
+
+UI v2, presentation plus approved copy changes. API, prompt, schema, history, and eval untouched; eval not re-run. Sample scans are not counted.
+
+### What changed
+- **Tokens & shared primitives (`app/globals.css`, `components/PageShell.tsx`, `components/ui.tsx`, `components/Icons.tsx`):** Added v2 cream card (`--paper-card`), shadow (`--shadow-card`, `--shadow-photo`), secondary border (`--btn-secondary-border`), hill gradient stops, and `--grain-opacity: 0.05`. Added reusable `PageShell` (1040 px header grid, 20 px phone side padding, sky-to-mint gradient, 5% grain layer, unified hills), `CreamCard`, `PhotoFrame`, `OutcomeLegend`, `OrYouCouldLine`, `BackButton`, `BrandHeaderMark`, and `LockIcon`.
+- **Unified hills (`components/Illustrations.tsx`):** Replaced `WaveIllustration` and `ForestIllustration` with parameterized `HillsIllustration` (`layers` + `height` props: `home` 150/220 px, `screen` 110/140 px) and wired it into `PhotoPicker`, `ResultCard`, `NotRecognizedView`, and `RecapView`.
+- **Home rebuilt (`components/PhotoPicker.tsx`, `lib/samples.ts`):** Removed eyebrow and "How it works" pills, updated hero break (`"Don’t throw / it yet."`) and intro copy, placed privacy note directly under the single-line `OutcomeLegend` with `LockIcon`, moved sample tiles (`Sneakers`, `Glass jar`, `Frayed cable`) into a `CreamCard`.
+
+### Sample photos (`public/samples/`)
+- `sample-1.jpg` (**Sneakers**, `767×1024`, 103 KB): existing user sample from `tier1-ui`
+- `sample-2.jpg` (**Glass jar**, `480×640`, 21 KB): converted to JPEG from existing repo file `eval/images/22_Glass jar.png` (pending founder license/resolution confirmation)
+- `sample-3.jpg` (**Frayed cable**, `742×413`, 16 KB): existing user sample from `tier1-ui`
+
+### Checkpoint 1 status (automated checks pending confirmation below)
+- Clean `npm run lint && npm run typecheck && npm test -- --run && npm run build` + `git diff --stat`: recorded after completion.

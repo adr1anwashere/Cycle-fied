@@ -16,13 +16,23 @@
   --hill-1: #cdefc8;
   --hill-2: #8fd6a0;
   --hill-3: #4fa77f;
+  --hill-back-top: #e2f8dd;
+  --hill-back-bottom: #cdefc8;
+  --hill-mid-top: #a9e4b6;
+  --hill-mid-bottom: #8fd6a0;
+  --hill-front-top: #62bc94;
+  --hill-front-bottom: #4fa77f;
   --forest: #1f5c58;
+  --paper-card: rgba(255, 253, 248, 0.94);
+  --btn-secondary-border: #d5ded7;
+  --grain-opacity: 0.05;
   --outcome-repair: #0f7a66;
   --outcome-donate: #1f2a5a;
   --outcome-sell: #7cc4e8;
   --outcome-recycle: #9ed99b;
   --outcome-trash: #9aa8a0;
-  --shadow-card: 0 2px 12px rgba(31, 42, 90, 0.08);
+  --shadow-card: 0 2px 12px rgba(31, 42, 90, 0.1);
+  --shadow-photo: 0 6px 18px rgba(31, 42, 90, 0.16);
 }
 
 @theme inline {

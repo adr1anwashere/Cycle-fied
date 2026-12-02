@@ -2,11 +2,19 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { CounterCircle } from "@/components/CounterCircle";
-import { CameraIcon, CheckIcon, LogoMark, MapPinIcon } from "@/components/Icons";
+import { CameraIcon, LockIcon } from "@/components/Icons";
 import { HillsIllustration } from "@/components/Illustrations";
 import { NotRecognizedView } from "@/components/NotRecognizedView";
+import { PageShell } from "@/components/PageShell";
 import { RecapView } from "@/components/RecapView";
 import { ResultCard } from "@/components/ResultCard";
+import {
+  BackButton,
+  BrandHeaderMark,
+  CreamCard,
+  OutcomeLegend,
+  PRIMARY_BUTTON_CLASS,
+} from "@/components/ui";
 import {
   clearHistory,
   getHistorySnapshot,
@@ -18,7 +26,7 @@ import {
 import { OUTCOME_META } from "@/lib/outcomes";
 import { resizeImageForUpload, type ResizedImageResult } from "@/lib/resizeImage";
 import { SAMPLES } from "@/lib/samples";
-import { RECOMMENDATIONS, type AnalyzeResult } from "@/lib/schema";
+import type { AnalyzeResult } from "@/lib/schema";
 
 const CLIENT_REQUEST_TIMEOUT_MS = 30_000;
 
@@ -278,15 +286,9 @@ export function PhotoPicker() {
         {fileInput}
         {liveRegion}
 
-        <div className="mx-auto w-full max-w-[1040px] px-7 pt-6">
-          <header className="flex items-center justify-between">
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex min-h-[44px] items-center gap-1 text-[16px] font-bold text-[var(--ink)]"
-            >
-              <span>Back</span>
-            </button>
+        <div className="mx-auto w-full max-w-[1040px] px-5 pt-6 md:px-7">
+          <header className="flex min-h-[48px] items-center justify-between">
+            <BackButton onClick={handleReset} />
             <CounterCircle
               kept={history.kept}
               onClick={() => setShowRecap(true)}
@@ -294,7 +296,7 @@ export function PhotoPicker() {
           </header>
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-7 pb-6 pt-4 md:flex-row md:items-start md:gap-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-5 pb-6 pt-4 md:flex-row md:items-start md:gap-10 md:px-7">
           {/* Left column: same position/dimensions as ResultCard photo */}
           <div className="w-full md:sticky md:top-6 md:max-w-[480px] md:shrink-0">
             <div className="relative overflow-hidden rounded-[24px] bg-[var(--surface-tint)]">
@@ -397,22 +399,19 @@ export function PhotoPicker() {
         {/* Subtle grain texture on the page background only */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
+          className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[var(--grain-opacity)]"
         />
         {fileInput}
         {liveRegion}
 
-        <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[520px] flex-col gap-6 px-7 py-6">
-          <header className="flex items-center justify-between">
+        <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[1040px] flex-col px-5 pt-6 md:px-7">
+          <header className="flex min-h-[48px] items-center justify-between">
             <button
               type="button"
               onClick={handleReset}
-              className="flex items-center gap-2 text-[var(--ink)]"
+              className="text-[var(--ink)]"
             >
-              <LogoMark className="h-[26px] w-[26px]" />
-              <span className="font-display text-[17px] font-extrabold">
-                Cyclefied
-              </span>
+              <BrandHeaderMark />
             </button>
             <CounterCircle
               kept={history.kept}
@@ -421,15 +420,15 @@ export function PhotoPicker() {
           </header>
 
           {isPreparing && (
-            <div className="my-auto flex flex-col gap-4 pb-[180px] md:pb-[240px]">
-              <div className="flex min-h-[56px] w-full items-center justify-center rounded-[28px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-75">
+            <div className="mx-auto my-auto flex w-full max-w-[520px] flex-col gap-4 pb-[130px] md:pb-[160px]">
+              <div className="flex min-h-[56px] w-full items-center justify-center rounded-full bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-75">
                 Preparing photo...
               </div>
             </div>
           )}
 
           {state.status === "error" && (
-            <div className="my-auto flex flex-col gap-4 pb-[180px] md:pb-[240px]">
+            <div className="mx-auto my-auto flex w-full max-w-[520px] flex-col gap-4 pb-[130px] md:pb-[160px]">
               {state.image && (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
@@ -438,14 +437,14 @@ export function PhotoPicker() {
                   className="h-24 w-24 rounded-[16px] object-cover"
                 />
               )}
-              <div className="rounded-[20px] bg-white/90 p-4 text-[16px] font-semibold text-[var(--ink)] shadow-[var(--shadow-card)]">
+              <CreamCard className="p-4 text-[16px] font-semibold text-[var(--ink)]">
                 {state.message}
-              </div>
+              </CreamCard>
               {state.image && (
                 <button
                   type="button"
                   onClick={() => submitImage(state.image!)}
-                  className="flex min-h-[56px] w-full items-center justify-center rounded-[28px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white"
+                  className={PRIMARY_BUTTON_CLASS}
                 >
                   Try again
                 </button>
@@ -460,7 +459,7 @@ export function PhotoPicker() {
                     openFilePicker();
                   }
                 }}
-                className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-[27px] bg-white/90 px-6 text-[16px] font-bold text-[var(--ink)]"
+                className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-full bg-white px-6 text-[16px] font-bold text-[var(--ink)] shadow-[var(--shadow-card)]"
               >
                 Choose another photo
               </label>
@@ -468,148 +467,78 @@ export function PhotoPicker() {
           )}
         </div>
 
-        <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[180px] w-full md:h-[240px]" />
+        <HillsIllustration
+          height="screen"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] w-full"
+        />
       </section>
     );
   }
 
-  // Idle Home screen
+  // Idle Home screen (ui-upgrade-v2.md §5.1)
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)]">
-      {/* Subtle grain texture on the page background only */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[0.055]"
-      />
+    <PageShell
+      headerLeft={<BrandHeaderMark />}
+      headerRight={
+        <CounterCircle kept={history.kept} onClick={() => setShowRecap(true)} />
+      }
+      hillsHeight="home"
+      contentClassName="justify-center py-6 md:py-8"
+    >
       {fileInput}
       {liveRegion}
 
-      {/*
-        Desktop layout (md+): max-width 1040px centered container.
-        Top: Header spanning full width (logo left, counter right).
-        Middle: Two flexible columns (gap 64px), balanced vertically above the hills.
-        Bottom: Centered "How it works" pills + centered privacy pill (~520px), above hills.
-      */}
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[1040px] flex-col px-7 py-6">
-        {/* Header: full container width */}
-        <header className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-[var(--ink)]">
-            <LogoMark className="h-[26px] w-[26px]" />
-            <span className="font-display text-[17px] font-extrabold">
-              Cyclefied
-            </span>
-          </div>
-          <CounterCircle
-            kept={history.kept}
-            onClick={() => setShowRecap(true)}
-          />
-        </header>
-
-        {/* Vertically balanced main area above the hills */}
-        <div className="flex flex-1 flex-col justify-between gap-6 pt-6 md:justify-center md:gap-8 md:pb-[200px] md:pt-8">
-          {/* Two columns on md+: left ~520px, right fills rest */}
-          <div className="flex flex-col gap-6 md:grid md:grid-cols-[minmax(0,520px)_minmax(0,1fr)] md:items-start md:gap-16">
-            {/* ── LEFT COLUMN ── */}
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-col gap-2">
-                <p className="text-[14px] font-semibold text-[var(--ink-muted)] md:text-[16px]">
-                  Wait before you toss
-                </p>
-                <h1 className="font-display text-[40px] font-extrabold leading-[1.04] text-[var(--ink)] sm:text-[46px] md:text-[60px]">
-                  Don&apos;t throw it yet.
-                </h1>
-                <p className="text-[16px] leading-[1.45] text-[var(--ink-muted)] md:text-[17px]">
-                  Snap a photo to see whether to repair, donate, sell, recycle,
-                  or toss it.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-4">
-                <label
-                  htmlFor={inputId}
-                  tabIndex={0}
-                  role="button"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openFilePicker();
-                    }
-                  }}
-                  className="flex min-h-[56px] w-full cursor-pointer select-none items-center justify-center gap-2 rounded-[28px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
-                >
-                  <CameraIcon className="h-[22px] w-[22px]" />
-                  <span>Take or upload a photo</span>
-                </label>
-
-                <div className="flex flex-wrap gap-2" aria-label="Possible outcomes">
-                  {RECOMMENDATIONS.map((outcome) => (
-                    <span
-                      key={outcome}
-                      className="inline-flex h-8 items-center rounded-full bg-white/70 px-3 text-[13px] font-bold text-[var(--ink)]"
-                    >
-                      {OUTCOME_META[outcome].label}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Sample row inline on phones */}
-                <div className="pt-2 md:hidden">
-                  <SampleRow onSampleClick={handleSampleClick} />
-                </div>
-              </div>
-            </div>
-
-            {/* ── RIGHT COLUMN (desktop only) — sample card ── */}
-            <div className="hidden md:block">
-              <div
-                className="w-full rounded-[24px] p-[22px] shadow-[var(--shadow-card)]"
-                style={{ backgroundColor: "rgba(255,255,255,0.72)" }}
-              >
-                <SampleRow onSampleClick={handleSampleClick} />
-              </div>
-            </div>
+      {/* Two columns on md+: left ~520 px, right fills rest, gap 64 px */}
+      <div className="flex flex-col gap-6 md:grid md:grid-cols-[minmax(0,520px)_minmax(0,1fr)] md:items-center md:gap-16">
+        {/* ── LEFT COLUMN ── */}
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-3">
+            <h1 className="font-display text-[44px] font-extrabold leading-[1.04] text-[var(--ink)] md:text-[60px]">
+              Don&rsquo;t throw
+              <br />
+              it yet.
+            </h1>
+            <p className="max-w-[440px] text-[16px] leading-[1.45] text-[var(--ink-muted)] [text-wrap:balance] md:text-[17px]">
+              Snap a photo, get one clear answer, and find a place nearby.
+            </p>
           </div>
 
-          {/* Centered footer area below the two columns: "How it works" + privacy pill */}
-          <div className="flex flex-col items-center gap-4 pb-[180px] md:pb-0">
-            <div
-              className="flex flex-wrap items-center justify-center gap-2"
-              aria-label="How Cyclefied works"
+          <div className="flex flex-col gap-3.5">
+            <label
+              htmlFor={inputId}
+              tabIndex={0}
+              role="button"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openFilePicker();
+                }
+              }}
+              className={`${PRIMARY_BUTTON_CLASS} cursor-pointer select-none`}
             >
-              <div className="flex h-10 items-center gap-1.5 rounded-full bg-white/70 px-3.5">
-                <CameraIcon className="h-4 w-4 text-[var(--ink)]" aria-hidden="true" />
-                <span className="text-[13px] font-bold text-[var(--ink)]">
-                  Snap a photo
-                </span>
-              </div>
-              <div className="flex h-10 items-center gap-1.5 rounded-full bg-white/70 px-3.5">
-                <CheckIcon className="h-4 w-4 text-[var(--ink)]" aria-hidden="true" />
-                <span className="text-[13px] font-bold text-[var(--ink)]">
-                  Get one clear answer
-                </span>
-              </div>
-              <div className="flex h-10 items-center gap-1.5 rounded-full bg-white/70 px-3.5">
-                <MapPinIcon className="h-4 w-4 text-[var(--ink)]" aria-hidden="true" />
-                <span className="text-[13px] font-bold text-[var(--ink)]">
-                  Find a place nearby
-                </span>
-              </div>
-            </div>
+              <CameraIcon className="h-[22px] w-[22px] shrink-0" />
+              <span>Take or upload a photo</span>
+            </label>
 
-            <div className="w-full max-w-[520px]">
-              <p className="rounded-2xl bg-white/75 px-3 py-2 text-center text-[12px] leading-[1.4] text-[var(--ink-muted)]">
+            <OutcomeLegend />
+
+            <p className="flex items-start gap-2 text-[12px] leading-[1.4] text-[var(--ink-muted)]">
+              <LockIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>
                 Do not upload faces or personal information. Photos are sent to
                 Google Gemini (free tier) for analysis and are not stored by
                 Cyclefied.
-              </p>
-            </div>
+              </span>
+            </p>
           </div>
         </div>
-      </div>
 
-      {/* Hills: full viewport width, anchored to bottom (above grain layer). 180px phone, 240px md+ */}
-      <HillsIllustration className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[180px] w-full md:h-[240px]" />
-    </section>
+        {/* ── RIGHT COLUMN (desktop) / below privacy note (phone) — sample card ── */}
+        <CreamCard className="p-4 md:p-[22px]">
+          <SampleRow onSampleClick={handleSampleClick} />
+        </CreamCard>
+      </div>
+    </PageShell>
   );
 }
 
@@ -638,9 +567,9 @@ function SampleRow({ onSampleClick }: SampleRowProps) {
             <img
               src={sample.path}
               alt={sample.alt}
-              width={112}
-              height={112}
-              className="aspect-square w-full max-w-[112px] rounded-[16px] object-cover"
+              width={132}
+              height={132}
+              className="aspect-square w-full max-w-[96px] rounded-[16px] object-cover md:max-w-[132px]"
             />
             <span className="text-[13px] font-bold text-[var(--ink)]">
               {sample.label}

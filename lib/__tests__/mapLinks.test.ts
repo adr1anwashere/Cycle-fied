@@ -5,7 +5,7 @@ describe("getActionLink", () => {
   it("returns Maps donation search for donate", () => {
     const link = getActionLink("donate", "winter coat", "clothing donation");
     expect(link).toEqual({
-      label: "Find donation centers near me",
+      label: "Find donation centers",
       url: "https://www.google.com/maps/search/?api=1&query=charity%20thrift%20store%20donation%20drop-off%20near%20me",
     });
   });
@@ -13,7 +13,7 @@ describe("getActionLink", () => {
   it("returns Maps repair search using searchHint for repair", () => {
     const link = getActionLink("repair", "floor lamp", "lamp repair");
     expect(link).toEqual({
-      label: "Find repair places near me",
+      label: "Find repair shops",
       url: "https://www.google.com/maps/search/?api=1&query=lamp%20repair%20near%20me",
     });
   });
@@ -21,7 +21,7 @@ describe("getActionLink", () => {
   it("returns Maps recycling drop-off search for recycle", () => {
     const link = getActionLink("recycle", "plastic bottle", "plastic recycling");
     expect(link).toEqual({
-      label: "Find recycling drop-off near me",
+      label: "Find a drop-off",
       url: "https://www.google.com/maps/search/?api=1&query=recycling%20drop-off%20near%20me",
     });
   });
@@ -29,7 +29,7 @@ describe("getActionLink", () => {
   it("returns web search for sell", () => {
     const link = getActionLink("sell", "wireless headphones", "sell electronics");
     expect(link).toEqual({
-      label: "Find where to sell this",
+      label: "Find places to sell",
       url: "https://www.google.com/search?q=where%20to%20sell%20used%20wireless%20headphones",
     });
   });

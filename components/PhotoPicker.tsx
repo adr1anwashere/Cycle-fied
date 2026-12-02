@@ -3,7 +3,6 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { CounterCircle } from "@/components/CounterCircle";
 import { CameraIcon, LockIcon } from "@/components/Icons";
-import { HillsIllustration } from "@/components/Illustrations";
 import { NotRecognizedView } from "@/components/NotRecognizedView";
 import { PageShell } from "@/components/PageShell";
 import { RecapView } from "@/components/RecapView";
@@ -13,7 +12,9 @@ import {
   BrandHeaderMark,
   CreamCard,
   OutcomeLegend,
+  PhotoFrame,
   PRIMARY_BUTTON_CLASS,
+  SECONDARY_BUTTON_CLASS,
 } from "@/components/ui";
 import {
   clearHistory,
@@ -277,68 +278,63 @@ export function PhotoPicker() {
     );
   }
 
-  // Preview & Loading states use the same two-column Result-style geometry on desktop
-  // so the photo does not jump or reload when the result arrives.
+  // Ready to check & Loading states share exact PageShell + PhotoFrame + CreamCard geometry as Result
+  // so the photo does not jump between screens (ui-upgrade-v2.md §3.7, §3.8, §5.2).
   if (state.status === "preview" || state.status === "loading") {
     const isLoading = state.status === "loading";
     return (
-      <section className="relative w-full overflow-hidden bg-[var(--surface)]">
+      <PageShell
+        headerLeft={<BackButton onClick={handleReset} />}
+        headerRight={
+          <CounterCircle kept={history.kept} onClick={() => setShowRecap(true)} />
+        }
+        hillsHeight="screen"
+      >
         {fileInput}
         {liveRegion}
 
-        <div className="mx-auto w-full max-w-[1040px] px-5 pt-6 md:px-7">
-          <header className="flex min-h-[48px] items-center justify-between">
-            <BackButton onClick={handleReset} />
-            <CounterCircle
-              kept={history.kept}
-              onClick={() => setShowRecap(true)}
-            />
-          </header>
-        </div>
-
-        <div className="relative z-10 mx-auto flex w-full max-w-[1040px] flex-col gap-6 px-5 pb-6 pt-4 md:flex-row md:items-start md:gap-10 md:px-7">
-          {/* Left column: same position/dimensions as ResultCard photo */}
-          <div className="w-full md:sticky md:top-6 md:max-w-[480px] md:shrink-0">
-            <div className="relative overflow-hidden rounded-[24px] bg-[var(--surface-tint)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={state.image.previewUrl}
-                alt="Selected item preview"
-                className="aspect-[16/10] w-full object-cover object-center md:aspect-auto md:max-h-[440px]"
-              />
-              {isLoading && (
-                <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                  <div className="absolute inset-0 bg-[var(--ink)]/30" />
-                  <div className="shimmer-sweep absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="rounded-full bg-[var(--ink)]/70 px-4 py-1.5 text-[13px] font-bold text-white">
-                      Looking at your item...
-                    </span>
+        <div className="flex flex-col gap-4 pt-3 md:grid md:grid-cols-[minmax(0,480px)_minmax(0,1fr)] md:items-start md:gap-[56px] md:pt-6">
+          {/* Left column: tilted white photo frame matching ResultCard */}
+          <div className="w-full md:sticky md:top-6">
+            <PhotoFrame
+              src={state.image.previewUrl}
+              alt="Selected item preview"
+              imgClassName="h-[170px] md:h-[390px]"
+              overlay={
+                isLoading ? (
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                    <div className="absolute inset-0 bg-[var(--ink)]/30" />
+                    <div className="shimmer-sweep absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="rounded-full bg-[var(--ink)]/75 px-4 py-1.5 text-[13px] font-bold text-white">
+                        Looking at your item...
+                      </span>
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
+                ) : undefined
+              }
+            />
           </div>
 
-          {/* Right column: controls */}
-          <div className="flex w-full flex-col gap-5 md:pt-4">
-            <div className="flex flex-col gap-1">
-              <h2 className="text-[24px] font-extrabold leading-[1.2] text-[var(--ink)]">
+          {/* Right column: cream card with Ready / Loading controls */}
+          <CreamCard className="flex w-full flex-col gap-4 p-[16px_18px] md:gap-5 md:p-[26px_28px]">
+            <div className="flex flex-col gap-1.5">
+              <h2 className="text-[22px] font-extrabold leading-[1.2] text-[var(--ink)] md:text-[28px]">
                 {isLoading ? "Looking at your item..." : "Ready to check"}
               </h2>
-              <p className="text-[15px] leading-[1.45] text-[var(--ink-muted)]">
+              <p className="text-[15px] leading-[1.45] text-[var(--ink-muted)] [text-wrap:balance] md:text-[16px]">
                 {isLoading
                   ? "Finding the best way to keep this out of the trash."
-                  : "We will suggest whether to repair, donate, sell, recycle, or toss it."}
+                  : "We\u2019ll suggest whether to repair, donate, sell, recycle, or toss it."}
               </p>
             </div>
 
             {state.status === "preview" && (
-              <div className="flex flex-col gap-3 pt-2">
+              <div className="flex flex-col gap-3">
                 <button
                   type="button"
                   onClick={() => submitImage(state.image)}
-                  className="flex min-h-[56px] w-full items-center justify-center rounded-[28px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white transition active:brightness-95"
+                  className={PRIMARY_BUTTON_CLASS}
                 >
                   Check what to do
                 </button>
@@ -352,7 +348,7 @@ export function PhotoPicker() {
                       openFilePicker();
                     }
                   }}
-                  className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-[27px] border-2 border-[var(--ink)] px-6 text-[16px] font-bold text-[var(--ink)] transition hover:bg-[var(--ink)] hover:text-white"
+                  className={`${SECONDARY_BUTTON_CLASS} cursor-pointer select-none`}
                 >
                   Choose another photo
                 </label>
@@ -360,12 +356,12 @@ export function PhotoPicker() {
             )}
 
             {isLoading && (
-              <div className="flex flex-col gap-3 pt-2">
+              <div className="flex flex-col gap-3">
                 <button
                   type="button"
                   disabled
                   aria-disabled="true"
-                  className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-[28px] bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-85"
+                  className={`${PRIMARY_BUTTON_CLASS} opacity-85`}
                 >
                   <span>Looking at your item...</span>
                   <span className="inline-flex gap-1" aria-hidden="true">
@@ -377,101 +373,113 @@ export function PhotoPicker() {
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="flex min-h-[44px] w-full items-center justify-center rounded-[27px] bg-[var(--surface-tint)] px-6 text-[16px] font-bold text-[var(--ink)]"
+                  className={SECONDARY_BUTTON_CLASS}
                 >
                   Cancel
                 </button>
               </div>
             )}
-          </div>
+          </CreamCard>
         </div>
-      </section>
+      </PageShell>
     );
   }
 
   const isPreparing = state.status === "preparing";
   const isError = state.status === "error";
 
-  // Centered single-column view for Error and Preparing states
+  // Preparing & Error states follow the Not-recognized centered 520 px CreamCard layout (§3.7, §5.4)
   if (isError || isPreparing) {
     return (
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)]">
-        {/* Subtle grain texture on the page background only */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[var(--grain-opacity)]"
-        />
+      <PageShell
+        headerLeft={<BackButton onClick={handleReset} />}
+        headerRight={
+          <CounterCircle kept={history.kept} onClick={() => setShowRecap(true)} />
+        }
+        hillsHeight="screen"
+        contentClassName="justify-center py-4"
+      >
         {fileInput}
         {liveRegion}
 
-        <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[1040px] flex-col px-5 pt-6 md:px-7">
-          <header className="flex min-h-[48px] items-center justify-between">
-            <button
-              type="button"
-              onClick={handleReset}
-              className="text-[var(--ink)]"
-            >
-              <BrandHeaderMark />
-            </button>
-            <CounterCircle
-              kept={history.kept}
-              onClick={() => setShowRecap(true)}
-            />
-          </header>
-
-          {isPreparing && (
-            <div className="mx-auto my-auto flex w-full max-w-[520px] flex-col gap-4 pb-[130px] md:pb-[160px]">
-              <div className="flex min-h-[56px] w-full items-center justify-center rounded-full bg-[var(--brand)] px-6 text-[17px] font-bold text-white opacity-75">
-                Preparing photo...
-              </div>
+        {isPreparing && (
+          <CreamCard className="mx-auto flex w-full max-w-[520px] flex-col gap-4 p-5 md:p-6">
+            <div className={`${PRIMARY_BUTTON_CLASS} opacity-75`}>
+              Preparing photo...
             </div>
-          )}
+          </CreamCard>
+        )}
 
-          {state.status === "error" && (
-            <div className="mx-auto my-auto flex w-full max-w-[520px] flex-col gap-4 pb-[130px] md:pb-[160px]">
-              {state.image && (
-                /* eslint-disable-next-line @next/next/no-img-element */
+        {state.status === "error" && (
+          <div className="mx-auto flex w-full max-w-[520px] flex-col gap-5">
+            {state.image && (
+              <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={state.image.previewUrl}
                   alt="Photo that failed to analyze"
-                  className="h-24 w-24 rounded-[16px] object-cover"
+                  className="h-24 w-24 shrink-0 rounded-[16px] object-cover shadow-[var(--shadow-card)]"
                 />
-              )}
-              <CreamCard className="p-4 text-[16px] font-semibold text-[var(--ink)]">
-                {state.message}
-              </CreamCard>
-              {state.image && (
-                <button
-                  type="button"
-                  onClick={() => submitImage(state.image!)}
-                  className={PRIMARY_BUTTON_CLASS}
-                >
-                  Try again
-                </button>
-              )}
-              <label
-                htmlFor={inputId}
-                tabIndex={0}
-                role="button"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openFilePicker();
-                  }
-                }}
-                className="flex min-h-[54px] w-full cursor-pointer select-none items-center justify-center rounded-full bg-white px-6 text-[16px] font-bold text-[var(--ink)] shadow-[var(--shadow-card)]"
-              >
-                Choose another photo
-              </label>
-            </div>
-          )}
-        </div>
+                <h2 className="text-[26px] font-extrabold leading-[1.15] text-[var(--ink)] [text-wrap:balance] md:text-[30px]">
+                  Couldn&rsquo;t check this photo
+                </h2>
+              </div>
+            )}
 
-        <HillsIllustration
-          height="screen"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] w-full"
-        />
-      </section>
+            <CreamCard className="flex flex-col gap-4 p-5 md:p-6">
+              <p className="text-[16px] font-semibold leading-[1.45] text-[var(--ink)]">
+                {state.message}
+              </p>
+
+              <div className="flex flex-col gap-3">
+                {state.image ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => submitImage(state.image!)}
+                      className={PRIMARY_BUTTON_CLASS}
+                    >
+                      Try again
+                    </button>
+                    <label
+                      htmlFor={inputId}
+                      tabIndex={0}
+                      role="button"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          openFilePicker();
+                        }
+                      }}
+                      className={`${SECONDARY_BUTTON_CLASS} cursor-pointer select-none`}
+                    >
+                      Choose another photo
+                    </label>
+                  </>
+                ) : (
+                  <label
+                    htmlFor={inputId}
+                    tabIndex={0}
+                    role="button"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openFilePicker();
+                      }
+                    }}
+                    className={`${PRIMARY_BUTTON_CLASS} cursor-pointer select-none`}
+                  >
+                    Try again
+                  </label>
+                )}
+                <p className="text-center text-[12px] leading-[1.4] text-[var(--ink-muted)]">
+                  AI can be wrong. Check local rules.
+                </p>
+              </div>
+            </CreamCard>
+          </div>
+        )}
+      </PageShell>
     );
   }
 

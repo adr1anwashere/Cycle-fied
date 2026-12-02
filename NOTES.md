@@ -151,3 +151,16 @@ UI v2, presentation plus approved copy changes. API, prompt, schema, history, an
 
 ### Checkpoint 1 status (automated checks pending confirmation below)
 - Clean `npm run lint && npm run typecheck && npm test -- --run && npm run build` + `git diff --stat`: recorded after completion.
+
+---
+
+## UI v2 — Phase 2: Ready to check, Result, Not recognized (2026-12-02, branch `v2-screens`, tag `v1.1.0-pre-v2-screens`)
+
+UI v2, presentation plus approved copy changes (`lib/mapLinks.ts` button labels and matching unit test assertions). API, prompt, schema, history, and eval untouched; eval not re-run. Sample scans are not counted.
+
+### What changed
+- **Ready to check & Loading (`components/PhotoPicker.tsx`):** Rebuilt on `PageShell` + `PhotoFrame` (`170 px` phones, `390 px` desktop, tilted white frame) + `CreamCard` in the shared `480 px / 1fr` desktop grid so the photo never jumps from Ready -> Loading -> Result. Updated Ready copy (*"We’ll suggest..."*).
+- **Error states (`components/PhotoPicker.tsx`):** Unified into the centered `520 px` `PageShell` + `CreamCard` layout matching Not recognized.
+- **Result (`components/ResultCard.tsx`):** Wrapped in `PageShell` with `PhotoFrame`, `CreamCard` (`16×18 px` phone padding so header, photo, outcome, reason, fallback, and both buttons fit at `390×844`), `OrYouCouldLine` (colored dot + plain text), `FindPlaceButton`, and secondary `"Try another item"` button.
+- **Not recognized (`components/NotRecognizedView.tsx`):** Rebuilt on `PageShell` with a centered `520 px` column, `96 px` thumbnail + heading (no `?` icon), and `CreamCard` carrying subtext, 3 tips, `"Try another photo"`, and disclaimer.
+- **Map button labels (`lib/mapLinks.ts`, `lib/__tests__/mapLinks.test.ts`, `components/FindPlaceButton.tsx`):** Updated labels to `"Find donation centers"`, `"Find repair shops"`, `"Find a drop-off"`, and `"Find places to sell"` (search URLs and query encoding unchanged) with single-line fit at `360 px`.

@@ -185,3 +185,13 @@ UI v2, presentation only. API, prompt, schema, history, and eval untouched; eval
 - **Cross-fade backdrop (`components/DescentBackdrop.tsx`, `app/globals.css`, `components/PageShell.tsx`):** Added four stacked full-bleed background layers (`sky gradient` → `#8FD6A0` → `#4FA77F` → `#1F5C58`) plus stacked `HillsIllustration` layers (`all 4` → `front + band` → `forest + band` → `none`) with `250 ms` opacity cross-fade (`prefers-reduced-motion` switches instantly) and 5% page grain.
 - **Forest hill layer (`components/Illustrations.tsx`):** Added `forest` rolling `#1F5C58` curve with faint ridge line for Result and Not recognized over `#4FA77F`.
 - **Counter ring & contrast (`components/CounterCircle.tsx`, `components/ResultCard.tsx`, `components/NotRecognizedView.tsx`, `components/RecapView.tsx`, `components/PhotoPicker.tsx`):** Switched green-screen `CounterCircle` ring to navy (`#1F2A5A`: `8.00:1` on `#8FD6A0`, `4.66:1` on `#4FA77F`), updated Your impact header to `#FFFDF8` (`7.57:1`) and eyebrow to `#9ED99B` (`4.71:1`), and placed Reset/footnote in a `CreamCard` so only Back, eyebrow, and title sit on dark `#1F5C58`.
+
+---
+
+## About page (2026-12-04, branch `about-page`, tag `v1.2.0-pre-about`)
+
+Static presentation route only. API, prompt, schema, history, and eval untouched; eval not re-run.
+
+### What changed
+- **`app/about/page.tsx` (new):** Static `/about` scroll story descending through 5 full-bleed bands separated by rolling hill dividers (`sky gradient` Why Cyclefied → `#CDEFC8` How it works → `#8FD6A0` How well it works → `#4FA77F` Privacy → `#1F5C58` What it can't do + Arbiter Hacks V1 / GitHub / MIT License footer), with `Back` link to `/` and 5% page grain.
+- **`components/PhotoPicker.tsx`:** Added a quiet underlined `"About & privacy"` `<Link href="/about">` beneath the Home privacy note so the 1040 px header stays uncluttered.

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { CounterCircle } from "@/components/CounterCircle";
 import { DescentBackdrop, type DescentStage } from "@/components/DescentBackdrop";
@@ -537,6 +538,14 @@ export function PhotoPicker() {
                   Cyclefied.
                 </span>
               </p>
+
+              {/* Quiet entry point to the About page (keeps the header uncluttered) */}
+              <Link
+                href="/about"
+                className="-mt-2 inline-flex min-h-[44px] items-center self-start text-[13px] font-bold text-[var(--ink)] underline underline-offset-4 transition hover:text-[var(--brand)]"
+              >
+                About &amp; privacy
+              </Link>
             </div>
           </div>
 

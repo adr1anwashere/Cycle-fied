@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Standalone HyperFrames demo video project (contains minified vendor GSAP):
+    "video/**",
   ]),
 ]);
 

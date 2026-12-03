@@ -40,3 +40,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# demo video raw footage, proxies, audit frames, caches, and rendered videos
+/Demo video/
+/video/proxies/
+/video/renders/
+/video/audit/
+/video/.hyperframes/
+/video/.thumbnails/
+/video/.transcode-cache/
+/video/.waveform-cache/
+/video/node_modules/
+*.mp4
+*.mov

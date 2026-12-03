@@ -1,0 +1,207 @@
+1
+00:00:00,040 --> 00:00:03,100
+We've all stood over a trash can
+with something old in our hand—
+
+2
+00:00:03,100 --> 00:00:05,800
+an old jacket, a chipped mug,
+
+3
+00:00:05,800 --> 00:00:08,400
+a tangled cable—knowing it
+
+4
+00:00:08,400 --> 00:00:11,400
+probably shouldn't go in the bin,
+
+5
+00:00:11,400 --> 00:00:13,600
+yet tossing it anyway.
+
+6
+00:00:13,600 --> 00:00:17,200
+Not because we don't care, but because
+discard decisions happen in 3 seconds
+
+7
+00:00:17,200 --> 00:00:20,600
+and nobody wants to dig through
+10 city recycling pages
+
+8
+00:00:20,600 --> 00:00:23,240
+just to figure out one single item.
+
+9
+00:00:23,240 --> 00:00:26,800
+Therefore, to solve this problem,
+I built Cyclefied to meet people
+
+10
+00:00:26,800 --> 00:00:29,800
+in that exact 3-second moment.
+
+11
+00:00:29,800 --> 00:00:33,700
+No accounts, no logins,
+and completely free.
+
+12
+00:00:33,700 --> 00:00:37,900
+You take a photo of an item, and in
+under 2 seconds, Cyclefied gives you
+
+13
+00:00:37,900 --> 00:00:42,200
+one clear action—repair, donate,
+recycle, or even trash—
+
+14
+00:00:42,200 --> 00:00:45,600
+plus a place nearby
+to actually take it.
+
+15
+00:00:45,600 --> 00:00:49,500
+Well then, let's start with
+three real items first.
+
+16
+00:00:49,500 --> 00:00:52,200
+First of all, a worn leather jacket.
+
+17
+00:00:52,200 --> 00:00:56,500
+Notice how the background steps down
+into green from photo to answer—
+
+18
+00:00:56,500 --> 00:01:00,400
+and Cyclefied says Donate:
+it's still wearable,
+
+19
+00:01:00,400 --> 00:01:03,400
+with Sell as a quieter fallback.
+
+20
+00:01:03,400 --> 00:01:07,800
+One tap on Find donation centers
+opens a pre-filled map search
+
+21
+00:01:07,800 --> 00:01:12,300
+right on the phone, and notice the
+counter badge ticked up by one.
+
+22
+00:01:12,300 --> 00:01:16,000
+Second, dead AA batteries
+or a frayed charging cable.
+
+23
+00:01:16,000 --> 00:01:20,200
+Instead of letting people accidentally
+toss a fire or toxic hazard
+
+24
+00:01:20,200 --> 00:01:23,400
+into regular trash or curbside
+recycling, Cyclefied says Recycle
+
+25
+00:01:23,400 --> 00:01:28,200
+and explains why—to take it to a
+specialized battery or e-waste facility,
+
+26
+00:01:28,200 --> 00:01:31,000
+along with a Find a drop-off button.
+
+27
+00:01:31,000 --> 00:01:35,900
+Third, a ceramic mug
+with a sharp chipped rim.
+
+28
+00:01:35,900 --> 00:01:41,300
+Here, Cyclefied honestly recommends
+Trash—unsafe to donate or recycle.
+
+29
+00:01:41,300 --> 00:01:45,700
+With no unnecessary map button,
+the kept-out counter stays unchanged.
+
+30
+00:01:45,700 --> 00:01:49,800
+Tapping the counter opens Your impact,
+showing everything kept out of trash,
+
+31
+00:01:49,800 --> 00:01:52,700
+saved only on your device.
+
+32
+00:01:52,700 --> 00:01:57,100
+To test whether those answers hold up,
+I evaluated Cyclefied across 30
+
+33
+00:01:57,100 --> 00:02:02,800
+real household and hazardous items and
+observed 5 people without instructions.
+
+34
+00:02:02,800 --> 00:02:06,900
+89% of recognized items were
+steered away from the trash,
+
+35
+00:02:06,900 --> 00:02:11,100
+87% of all responses rated reasonable
+against a written rubric,
+
+36
+00:02:11,100 --> 00:02:14,500
+median answer time was 1.92 seconds,
+
+37
+00:02:14,500 --> 00:02:18,200
+93% completed cleanly
+without transient errors,
+
+38
+00:02:18,200 --> 00:02:22,000
+and finally, 5 out of 5 testers
+finished a scan unaided.
+
+39
+00:02:22,000 --> 00:02:26,900
+Under the hood, it runs on Next.js
+and Vercel with photos resized on phone
+
+40
+00:02:26,900 --> 00:02:30,900
+before hitting a server-only route
+powered by Gemini Vision,
+
+41
+00:02:30,900 --> 00:02:36,500
+strict Zod schema validation,
+magic-byte checks, and zero storage.
+
+42
+00:02:36,500 --> 00:02:42,800
+Next, I want to add optional local
+city rules and a quick check-in
+
+43
+00:02:42,800 --> 00:02:47,850
+asking if people followed through—
+keeping real waste out of landfills.
+
+44
+00:02:48,050 --> 00:02:50,550
+Don't throw it yet.

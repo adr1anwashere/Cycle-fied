@@ -67,9 +67,54 @@ body {
   }
 }
 
+@keyframes homeRiseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes homeDropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .home-rise-1 {
+    animation: homeRiseIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .home-rise-2 {
+    animation: homeRiseIn 320ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+  }
+
+  .home-rise-3 {
+    animation: homeRiseIn 320ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+
+  .home-drop-card {
+    animation: homeDropIn 340ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  }
+
   .descent-layer {
     transition: opacity 250ms ease-out;
+  }
+
+  .scroll-reveal {
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
   }
 
   .shimmer-sweep {

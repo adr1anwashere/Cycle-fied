@@ -16,7 +16,7 @@ const cspDirectives = [
 
 const nextConfig: NextConfig = {
   /* config options here */
-  allowedDevOrigins: ["192.168.100.119"],
+  allowedDevOrigins: ["192.168.100.119", "10.200.234.189"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -193,5 +193,5 @@ UI v2, presentation only. API, prompt, schema, history, and eval untouched; eval
 Static presentation route only. API, prompt, schema, history, and eval untouched; eval not re-run.
 
 ### What changed
-- **`app/about/page.tsx` (new):** Static `/about` scroll story descending through 5 full-bleed bands separated by rolling hill dividers (`sky gradient` Why Cyclefied → `#CDEFC8` How it works → `#8FD6A0` How well it works → `#4FA77F` Privacy → `#1F5C58` What it can't do + Arbiter Hacks V1 / GitHub / MIT License footer), with `Back` link to `/` and 5% page grain.
-- **`components/PhotoPicker.tsx`:** Added a quiet underlined `"About & privacy"` `<Link href="/about">` beneath the Home privacy note so the 1040 px header stays uncluttered.
+- **`app/about/page.tsx` & `components/ScrollReveal.tsx` (new):** Static `/about` scroll story descending through 5 full-bleed bands separated by rolling hill dividers (`sky gradient` Why Cyclefied framed above the fold → `#CDEFC8` How it works → `#8FD6A0` How well it works → `#4FA77F` Privacy → `#1F5C58` What it can't do + Arbiter Hacks V1 / GitHub / MIT License footer), with `IntersectionObserver` fade-and-rise reveals (`prefers-reduced-motion` safe), `Back` link to `/`, and 5% page grain.
+- **`components/CounterCircle.tsx` & `components/PhotoPicker.tsx`:** Moved the `/about` entry point out of the Home hero and into a 2-option menu on `CounterCircle` (subtle chevron cue; opens on hover on desktop and single tap on touch, offering **Your impact** and **About & privacy** across Home, Ready, Result, and Not recognized).

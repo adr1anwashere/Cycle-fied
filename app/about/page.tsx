@@ -8,6 +8,7 @@ import {
   LockIcon,
   MapPinIcon,
 } from "@/components/Icons";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { CreamCard } from "@/components/ui";
 import { OUTCOME_META } from "@/lib/outcomes";
 import { RECOMMENDATIONS } from "@/lib/schema";
@@ -126,8 +127,8 @@ export default function AboutPage() {
         className="pointer-events-none absolute inset-0 z-[2] bg-[url('/textures/grain.svg')] bg-[length:200px_200px] bg-repeat opacity-[var(--grain-opacity)]"
       />
 
-      {/* ── BAND 1: Sky gradient — Header, Title, Why Cyclefied ── */}
-      <section className="relative bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)]">
+      {/* ── BAND 1: Sky gradient — Header, Title, Why Cyclefied (visible immediately above fold) ── */}
+      <section className="relative flex min-h-[88dvh] flex-col justify-between bg-gradient-to-b from-[var(--sky)] via-[var(--mint)] to-[var(--mint-soft)]">
         <div className="relative z-10 mx-auto w-full max-w-[1040px] px-5 pt-6 md:px-7">
           <header className="flex min-h-[48px] items-center justify-between">
             <Link
@@ -140,7 +141,7 @@ export default function AboutPage() {
           </header>
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[680px] flex-col gap-6 px-5 pb-10 pt-5 md:px-7 md:pb-14 md:pt-8">
+        <div className="relative z-10 mx-auto my-auto flex w-full max-w-[680px] flex-col gap-6 px-5 py-8 md:px-7 md:py-12">
           <div className="flex flex-col gap-1.5">
             <span className="text-[12px] font-extrabold uppercase tracking-[0.07em] text-[var(--ink-muted)] md:text-[13px]">
               About
@@ -191,40 +192,42 @@ export default function AboutPage() {
 
       {/* ── BAND 2: 1st green (#CDEFC8) — How it works ── */}
       <section className="relative bg-[var(--hill-1)]">
-        <div className="relative z-10 mx-auto w-full max-w-[680px] px-5 py-8 md:px-7 md:py-12">
-          <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
-            <SectionHeading
-              eyebrow="How it works"
-              title="Three steps, one answer"
-            />
-            <ol className="flex flex-col divide-y divide-[var(--divider)]">
-              {STEPS.map((step, index) => {
-                const Icon = step.icon;
-                return (
-                  <li
-                    key={step.title}
-                    className="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-tint)] text-[var(--brand)]"
+        <div className="relative z-10 mx-auto w-full max-w-[680px] px-5 py-10 md:px-7 md:py-16">
+          <ScrollReveal>
+            <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
+              <SectionHeading
+                eyebrow="How it works"
+                title="Three steps, one answer"
+              />
+              <ol className="flex flex-col divide-y divide-[var(--divider)]">
+                {STEPS.map((step, index) => {
+                  const Icon = step.icon;
+                  return (
+                    <li
+                      key={step.title}
+                      className="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0"
                     >
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-[15px] font-extrabold text-[var(--ink)] md:text-[16px]">
-                        <span className="sr-only">Step {index + 1}: </span>
-                        {step.title}
+                      <span
+                        aria-hidden="true"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-tint)] text-[var(--brand)]"
+                      >
+                        <Icon className="h-5 w-5" />
                       </span>
-                      <span className="text-[14.5px] leading-[1.45] text-[var(--ink-muted)] md:text-[15px]">
-                        {step.body}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </CreamCard>
+                      <div className="flex flex-col gap-0.5">
+                        <span className="text-[15px] font-extrabold text-[var(--ink)] md:text-[16px]">
+                          <span className="sr-only">Step {index + 1}: </span>
+                          {step.title}
+                        </span>
+                        <span className="text-[14.5px] leading-[1.45] text-[var(--ink-muted)] md:text-[15px]">
+                          {step.body}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </CreamCard>
+          </ScrollReveal>
         </div>
 
         <BandDivider
@@ -237,30 +240,32 @@ export default function AboutPage() {
 
       {/* ── BAND 3: 2nd green (#8FD6A0) — How well it works ── */}
       <section className="relative bg-[var(--hill-2)]">
-        <div className="relative z-10 mx-auto w-full max-w-[680px] px-5 py-8 md:px-7 md:py-12">
-          <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
-            <SectionHeading
-              eyebrow="How well it works"
-              title="Tested before launch"
-            />
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-4">
-              {STATS.map((stat) => (
-                <div key={stat.value} className="flex flex-col gap-1">
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd className="font-display text-[32px] font-extrabold leading-none text-[var(--ink)] md:text-[36px]">
-                    {stat.value}
-                  </dd>
-                  <dd className="text-[13px] font-semibold leading-[1.35] text-[var(--ink-muted)] md:text-[14px]">
-                    {stat.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="border-t border-[var(--divider)] pt-3 text-[12px] leading-[1.4] text-[var(--ink-muted)]">
-              Tested on 30 household items, including hazardous ones and
-              deliberately blurry photos, plus 5 first-time users.
-            </p>
-          </CreamCard>
+        <div className="relative z-10 mx-auto w-full max-w-[680px] px-5 py-10 md:px-7 md:py-16">
+          <ScrollReveal>
+            <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
+              <SectionHeading
+                eyebrow="How well it works"
+                title="Tested before launch"
+              />
+              <dl className="grid grid-cols-2 gap-x-4 gap-y-4">
+                {STATS.map((stat) => (
+                  <div key={stat.value} className="flex flex-col gap-1">
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd className="font-display text-[32px] font-extrabold leading-none text-[var(--ink)] md:text-[36px]">
+                      {stat.value}
+                    </dd>
+                    <dd className="text-[13px] font-semibold leading-[1.35] text-[var(--ink-muted)] md:text-[14px]">
+                      {stat.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="border-t border-[var(--divider)] pt-3 text-[12px] leading-[1.4] text-[var(--ink-muted)]">
+                Tested on 30 household items, including hazardous ones and
+                deliberately blurry photos, plus 5 first-time users.
+              </p>
+            </CreamCard>
+          </ScrollReveal>
         </div>
 
         <BandDivider
@@ -273,34 +278,36 @@ export default function AboutPage() {
 
       {/* ── BAND 4: 2nd darkest green (#4FA77F) — Privacy ── */}
       <section className="relative bg-[var(--hill-3)]">
-        <div className="relative z-10 mx-auto w-full max-w-[680px] px-5 py-8 md:px-7 md:py-12">
-          <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
-            <div className="flex items-start justify-between gap-3">
-              <SectionHeading
-                eyebrow="Privacy"
-                title={"Your photos aren\u2019t kept"}
-              />
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-tint)] text-[var(--brand)]"
-              >
-                <LockIcon className="h-5 w-5" />
-              </span>
-            </div>
-            <ul className="flex flex-col gap-2.5">
-              <Bullet>No accounts, no tracking, no analytics.</Bullet>
-              <Bullet>
-                Cyclefied doesn&rsquo;t store your photos. They&rsquo;re sent to
-                Google Gemini (free tier) for analysis, and Google may use them
-                to improve its products. Please don&rsquo;t upload faces or
-                personal information.
-              </Bullet>
-              <Bullet>
-                Your count and recent items are saved only on this device.
-                Clearing your browser data resets them.
-              </Bullet>
-            </ul>
-          </CreamCard>
+        <div className="relative z-10 mx-auto w-full max-w-[680px] px-5 py-10 md:px-7 md:py-16">
+          <ScrollReveal>
+            <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
+              <div className="flex items-start justify-between gap-3">
+                <SectionHeading
+                  eyebrow="Privacy"
+                  title={"Your photos aren\u2019t kept"}
+                />
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-tint)] text-[var(--brand)]"
+                >
+                  <LockIcon className="h-5 w-5" />
+                </span>
+              </div>
+              <ul className="flex flex-col gap-2.5">
+                <Bullet>No accounts, no tracking, no analytics.</Bullet>
+                <Bullet>
+                  Cyclefied doesn&rsquo;t store your photos. They&rsquo;re sent to
+                  Google Gemini (free tier) for analysis, and Google may use them
+                  to improve its products. Please don&rsquo;t upload faces or
+                  personal information.
+                </Bullet>
+                <Bullet>
+                  Your count and recent items are saved only on this device.
+                  Clearing your browser data resets them.
+                </Bullet>
+              </ul>
+            </CreamCard>
+          </ScrollReveal>
         </div>
 
         <BandDivider
@@ -313,54 +320,58 @@ export default function AboutPage() {
 
       {/* ── BAND 5: Darkest green (#1F5C58) — What it can't do + Footer ── */}
       <section className="relative flex-1 bg-[var(--forest)]">
-        <div className="relative z-10 mx-auto flex w-full max-w-[680px] flex-col gap-5 px-5 pb-12 pt-8 md:gap-6 md:px-7 md:pb-16 md:pt-12">
-          <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
-            <SectionHeading
-              eyebrow="Good to know"
-              title={"What it can\u2019t do"}
-            />
-            <ul className="flex flex-col gap-2.5">
-              {LIMITS.map((limit) => (
-                <Bullet key={limit}>{limit}</Bullet>
-              ))}
-            </ul>
-          </CreamCard>
+        <div className="relative z-10 mx-auto flex w-full max-w-[680px] flex-col gap-5 px-5 pb-14 pt-10 md:gap-6 md:px-7 md:pb-20 md:pt-16">
+          <ScrollReveal>
+            <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
+              <SectionHeading
+                eyebrow="Good to know"
+                title={"What it can\u2019t do"}
+              />
+              <ul className="flex flex-col gap-2.5">
+                {LIMITS.map((limit) => (
+                  <Bullet key={limit}>{limit}</Bullet>
+                ))}
+              </ul>
+            </CreamCard>
+          </ScrollReveal>
 
-          <CreamCard className="flex flex-col items-start gap-2 p-5 md:flex-row md:items-center md:justify-between md:gap-4 md:px-7">
-            <p className="text-[13px] font-semibold leading-[1.4] text-[var(--ink-muted)]">
-              Built for{" "}
-              <a
-                href={HACKATHON_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--brand)]"
-              >
-                Arbiter Hacks V1
-              </a>
-              , Theme Track: Rethinking Waste.
-            </p>
-            <div className="flex items-center gap-1 text-[14px]">
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center px-2 font-bold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--brand)]"
-              >
-                GitHub
-              </a>
-              <span aria-hidden="true" className="text-[var(--ink-muted)]">
-                ·
-              </span>
-              <a
-                href={`${GITHUB_URL}/blob/main/LICENSE`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center px-2 font-bold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--brand)]"
-              >
-                MIT License
-              </a>
-            </div>
-          </CreamCard>
+          <ScrollReveal delayMs={90}>
+            <CreamCard className="flex flex-col items-start gap-2 p-5 md:flex-row md:items-center md:justify-between md:gap-4 md:px-7">
+              <p className="text-[13px] font-semibold leading-[1.4] text-[var(--ink-muted)]">
+                Built for{" "}
+                <a
+                  href={HACKATHON_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--brand)]"
+                >
+                  Arbiter Hacks V1
+                </a>
+                , Theme Track: Rethinking Waste.
+              </p>
+              <div className="flex items-center gap-1 text-[14px]">
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center px-2 font-bold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--brand)]"
+                >
+                  GitHub
+                </a>
+                <span aria-hidden="true" className="text-[var(--ink-muted)]">
+                  ·
+                </span>
+                <a
+                  href={`${GITHUB_URL}/blob/main/LICENSE`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center px-2 font-bold text-[var(--ink)] underline underline-offset-4 hover:text-[var(--brand)]"
+                >
+                  MIT License
+                </a>
+              </div>
+            </CreamCard>
+          </ScrollReveal>
         </div>
       </section>
     </main>

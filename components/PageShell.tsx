@@ -23,7 +23,8 @@ interface PageShellProps {
 }
 
 const BOTTOM_RESERVE: Record<"home" | "screen" | "impact", string> = {
-  home: "pb-[160px] md:pb-[228px]",
+  // Top ~64 px of the 220 px home hills SVG is transparent sky above the ridge
+  home: "pb-[160px]",
   screen: "pb-[124px] md:pb-[156px]",
   impact: "pb-8 md:pb-12",
 };
@@ -67,7 +68,7 @@ export function PageShell({
       <div
         className={`relative z-10 mx-auto flex flex-1 w-full max-w-[1040px] flex-col px-5 pt-6 md:px-7 ${bottomReserve}`}
       >
-        <header className="flex min-h-[48px] items-center justify-between">
+        <header className="relative z-30 flex min-h-[48px] items-center justify-between">
           <div>{headerLeft}</div>
           <div>{headerRight}</div>
         </header>

@@ -501,16 +501,16 @@ export function PhotoPicker() {
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-3">
               <h1 className="font-display text-[44px] font-extrabold leading-[1.04] text-[var(--ink)] md:text-[60px]">
-                Don&rsquo;t throw
+                <span className="home-rise-1 inline-block">Don&rsquo;t throw</span>
                 <br />
-                it yet.
+                <span className="home-rise-2 inline-block">it yet.</span>
               </h1>
-              <p className="max-w-[440px] text-[16px] leading-[1.45] text-[var(--ink-muted)] [text-wrap:balance] md:text-[17px]">
+              <p className="home-rise-3 max-w-[440px] text-[16px] leading-[1.45] text-[var(--ink-muted)] [text-wrap:balance] md:text-[17px]">
                 Snap a photo, get one clear answer, and find a place nearby.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3.5">
+            <div className="home-rise-3 flex flex-col gap-3.5">
               <label
                 htmlFor={inputId}
                 tabIndex={0}
@@ -541,7 +541,7 @@ export function PhotoPicker() {
           </div>
 
           {/* ── RIGHT COLUMN (desktop) / below privacy note (phone) — sample card ── */}
-          <CreamCard className="p-4 md:p-[22px]">
+          <CreamCard className="home-drop-card p-4 md:p-6">
             <SampleRow onSampleClick={handleSampleClick} />
           </CreamCard>
         </div>
@@ -567,11 +567,11 @@ interface SampleRowProps {
 
 function SampleRow({ onSampleClick }: SampleRowProps) {
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-[13px] font-bold text-[var(--ink-muted)]">
+    <div className="flex flex-col gap-3 md:gap-4">
+      <p className="text-[13px] font-bold text-[var(--ink-muted)] md:text-[14px]">
         No item handy? Try a sample
       </p>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-3 md:gap-4">
         {SAMPLES.map((sample) => (
           <button
             key={sample.id}
@@ -584,9 +584,9 @@ function SampleRow({ onSampleClick }: SampleRowProps) {
             <img
               src={sample.path}
               alt={sample.alt}
-              width={132}
-              height={132}
-              className="aspect-square w-full max-w-[96px] rounded-[16px] object-cover md:max-w-[132px]"
+              width={140}
+              height={140}
+              className="aspect-square w-full max-w-[96px] rounded-[16px] object-cover md:max-w-[140px]"
             />
             <span className="text-[13px] font-bold text-[var(--ink)]">
               {sample.label}

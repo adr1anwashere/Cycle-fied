@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CountUpStat } from "@/components/CountUpStat";
 import { DonutChart } from "@/components/DonutChart";
 import { PageShell } from "@/components/PageShell";
 import {
@@ -46,7 +47,7 @@ export function RecapView({
       contentClassName="pt-4 md:pt-6"
     >
       {/* Screen heading on dark forest #1F5C58 — cream title + mint eyebrow (§3.9, §6 Phase 4) */}
-      <div className="flex flex-col gap-1.5">
+      <div className="home-rise-1 flex flex-col gap-1.5">
         <span className="text-[12px] font-extrabold uppercase tracking-[0.07em] text-[var(--eyebrow-green)] md:text-[13px]">
           Your impact
         </span>
@@ -60,7 +61,7 @@ export function RecapView({
       {/* Two-column layout on md+: 480 px left / 1fr right, gap 48 px (§5.5) */}
       <div className="mt-5 flex flex-col gap-5 md:mt-6 md:grid md:grid-cols-[minmax(0,480px)_minmax(0,1fr)] md:items-start md:gap-12">
         {/* ── LEFT CARD: donut + breakdown + percentage stat ── */}
-        <CreamCard className="flex flex-col gap-4 p-4 md:gap-5 md:p-6">
+        <CreamCard className="home-rise-3 flex flex-col gap-4 p-4 md:gap-5 md:p-6">
           {!hasKept ? (
             <div className="flex flex-col items-center gap-4 py-2">
               <DonutChart kept={history.kept} byOutcome={history.byOutcome} />
@@ -113,7 +114,7 @@ export function RecapView({
           {history.scanned > 0 && (
             <div className="flex items-baseline gap-3 border-t border-[var(--divider)] pt-4">
               <span className="font-display shrink-0 text-[30px] font-extrabold leading-none text-[var(--ink)] md:text-[36px]">
-                {percent}%
+                <CountUpStat target={percent} suffix="%" durationMs={550} />
               </span>
               <p className="text-[14px] font-semibold leading-[1.4] text-[var(--ink-muted)] md:text-[15px]">
                 of your scans ({history.kept} of {history.scanned}) were steered
@@ -124,7 +125,10 @@ export function RecapView({
         </CreamCard>
 
         {/* ── RIGHT COLUMN: Recently kept out card + quiet Reset + footnote ── */}
-        <div className="flex flex-col gap-4">
+        <div
+          className="home-rise-3 flex flex-col gap-4"
+          style={{ animationDelay: "160ms" }}
+        >
           {history.recent.length > 0 && (
             <CreamCard className="p-4 md:p-6">
               <h3 className="pb-2 text-[12px] font-extrabold uppercase tracking-[0.07em] text-[var(--ink-muted)] md:text-[13px]">

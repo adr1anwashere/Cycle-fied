@@ -1,0 +1,307 @@
+1
+00:00:00,040 --> 00:00:02,910
+We've all stood over a trash can with
+
+2
+00:00:02,910 --> 00:00:05,690
+something all but in our hat, a note
+
+3
+00:00:05,690 --> 00:00:08,290
+jacket, a shaped mug, a tangled cable, no
+
+4
+00:00:08,390 --> 00:00:10,610
+good problem, they shouldn't go in the
+
+5
+00:00:10,610 --> 00:00:13,300
+bin, yet tossing it anyway, not because we
+
+6
+00:00:13,300 --> 00:00:15,070
+don't care, but because these card
+
+7
+00:00:15,070 --> 00:00:17,160
+decisions happen in just 3 seconds and
+
+8
+00:00:17,160 --> 00:00:19,540
+nobody wants to dig through 10 seated
+
+9
+00:00:19,540 --> 00:00:21,710
+recycling pages just to figure out one
+
+10
+00:00:21,710 --> 00:00:23,240
+single item.
+
+11
+00:00:23,240 --> 00:00:25,910
+Therefore, to solve this problem, I built
+
+12
+00:00:25,910 --> 00:00:28,430
+Cyclified to meet people in that exact 3
+
+13
+00:00:28,510 --> 00:00:32,060
+second human, no accounts, no plugins, and
+
+14
+00:00:32,060 --> 00:00:33,720
+completely free.
+
+15
+00:00:33,760 --> 00:00:35,660
+You take a photo of an item and in under
+
+16
+00:00:35,660 --> 00:00:37,940
+just 2 seconds, Cyclified gives you one
+
+17
+00:00:37,940 --> 00:00:41,440
+clear action– repair, donate, recycle, or
+
+18
+00:00:41,440 --> 00:00:44,050
+even trash, plus a place nearby to
+
+19
+00:00:44,080 --> 00:00:45,600
+actually take it.
+
+20
+00:00:45,600 --> 00:00:48,740
+Well then, let's start with 3 real items
+
+21
+00:00:48,740 --> 00:00:49,520
+first.
+
+22
+00:00:49,520 --> 00:00:52,200
+First of all, a worn leather jacket.
+
+23
+00:00:52,200 --> 00:00:54,470
+Notice how the background steps down into
+
+24
+00:00:54,470 --> 00:00:56,430
+green as we move from picking a photo to
+
+25
+00:00:56,430 --> 00:00:59,210
+the answer itself and Cyclified says
+
+26
+00:00:59,210 --> 00:01:01,800
+donate is so wearable with cell as a
+
+27
+00:01:01,800 --> 00:01:03,360
+quieter fallback.
+
+28
+00:01:03,400 --> 00:01:05,630
+One tap on find donation centers opens a
+
+29
+00:01:05,630 --> 00:01:07,740
+prefilled map search right on the phone
+
+30
+00:01:07,740 --> 00:01:10,350
+itself and notice the counter bash on the
+
+31
+00:01:10,470 --> 00:01:12,320
+top right ticked up by one.
+
+32
+00:01:12,320 --> 00:01:14,720
+Second, dead AA batteries or a fade
+
+33
+00:01:14,720 --> 00:01:16,040
+charging cable.
+
+34
+00:01:16,040 --> 00:01:18,090
+Instead of letting people accidentally
+
+35
+00:01:18,310 --> 00:01:20,000
+toss a fire or toxic hazard in a regular
+
+36
+00:01:20,010 --> 00:01:22,260
+trash or cribside recycling, Cyclified
+
+37
+00:01:22,650 --> 00:01:24,360
+recommends recycle and explains why to
+
+38
+00:01:24,360 --> 00:01:26,450
+take it to a specialized battery or
+
+39
+00:01:26,460 --> 00:01:29,250
+e-waste drop off facility, along with a
+
+40
+00:01:29,250 --> 00:01:31,000
+fine drop off button.
+
+41
+00:01:31,000 --> 00:01:33,440
+A third one, or the final one, would be a
+
+42
+00:01:33,440 --> 00:01:35,910
+ceramic mug with a sharp chipped rim.
+
+43
+00:01:35,950 --> 00:01:38,280
+Here, Cyclified honestly recommends trash
+
+44
+00:01:38,280 --> 00:01:40,370
+because it isn't safe to donate or easy to
+
+45
+00:01:40,480 --> 00:01:41,320
+recycle.
+
+46
+00:01:41,350 --> 00:01:43,450
+With no unnecessary map button and kept
+
+47
+00:01:43,590 --> 00:01:45,750
+out of counter stays unchanged, tapping
+
+48
+00:01:45,750 --> 00:01:47,980
+the counter opens your impact showing a
+
+49
+00:01:47,990 --> 00:01:50,250
+breakdown of everything you get out of the
+
+50
+00:01:50,250 --> 00:01:52,720
+trash, save only on your device.
+
+51
+00:01:52,760 --> 00:01:54,700
+To test whether those answers actually
+
+52
+00:01:54,700 --> 00:01:57,040
+hold up, I evaluated Cyclified across 30
+
+53
+00:01:57,040 --> 00:01:59,340
+real household items and hazardous items
+
+54
+00:01:59,340 --> 00:02:01,790
+and observed 5 people using it without any
+
+55
+00:02:01,790 --> 00:02:02,840
+instructions.
+
+56
+00:02:02,840 --> 00:02:05,490
+89% of recognized items were steered away
+
+57
+00:02:05,490 --> 00:02:07,960
+from the trash, 87% of all respondents
+
+58
+00:02:07,990 --> 00:02:11,060
+rated reasonable against a written rubric,
+
+59
+00:02:11,100 --> 00:02:14,470
+median answer time was 1.92 seconds, and
+
+60
+00:02:14,470 --> 00:02:17,240
+93% completed cleanly without transient
+
+61
+00:02:17,670 --> 00:02:20,280
+errors, and finally, 5 out of 5 testers
+
+62
+00:02:20,280 --> 00:02:22,040
+finished a scan on ADA.
+
+63
+00:02:22,040 --> 00:02:24,500
+Under the hood itself, it runs on Next.js
+
+64
+00:02:24,500 --> 00:02:26,920
+with the first cell with photos resized on
+
+65
+00:02:26,920 --> 00:02:26,960
+the phone before hitting a server-only
+
+66
+00:02:26,960 --> 00:02:27,610
+route powered by Gemini Vision, Strixot
+
+67
+00:02:27,670 --> 00:02:34,430
+Schema validation, Magic by checks, and
+
+68
+00:02:34,790 --> 00:02:36,480
+zero photo storage.
+
+69
+00:02:36,480 --> 00:02:39,360
+Next I want to add a local optional city
+
+70
+00:02:39,360 --> 00:02:42,520
+rules and a quick check-in asking whether
+
+71
+00:02:42,520 --> 00:02:44,540
+people fall through, turning good
+
+72
+00:02:44,600 --> 00:02:47,130
+intentions into measurable waste kept out
+
+73
+00:02:47,130 --> 00:02:48,200
+of landfills.
+
+74
+00:02:48,200 --> 00:02:50,200
+Thanks for watching, this has been
+
+75
+00:02:50,460 --> 00:02:51,600
+Cyclified, peace!
+
+76
+00:02:52,040 --> 00:02:53,040
+Thank you.
+
+77
+00:02:53,040 --> 00:02:53,640
+Thank you.

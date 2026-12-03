@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <link rel="stylesheet" href="./fonts.css" />
+    <script src="./assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #1f2a5a;
+        --ink-muted: #2f3b6b;
+        --brand: #0f7a66;
+        --cream: rgba(255, 253, 248, 0.96);
+        --out-donate: #1f2a5a;
+        --out-sell: #7cc4e8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        font-family: "Nunito", system-ui, sans-serif;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-display {
+        font-family: "Fraunces", Georgia, serif;
+        letter-spacing: -0.015em;
+      }
+      #root {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        background: linear-gradient(180deg, #8fd3f4 0%, #bfe9db 58%, #ddf3d5 100%);
+        overflow: hidden;
+      }
+      #hills {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 175px;
+        z-index: 2;
+      }
+      #hills svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #left-col {
+        position: absolute;
+        left: 76px;
+        top: 86px;
+        width: 660px;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: var(--cream);
+        box-shadow: 0 8px 24px rgba(31, 42, 90, 0.14);
+        width: fit-content;
+      }
+      .brand-pill span {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      h1 {
+        font-size: 98px;
+        font-weight: 800;
+        line-height: 0.98;
+        color: var(--ink);
+      }
+      .sub {
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.32;
+        color: var(--ink-muted);
+        max-width: 590px;
+      }
+      .pills {
+        display: flex;
+        gap: 12px;
+        margin-top: 6px;
+      }
+      .pill {
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: var(--cream);
+        box-shadow: 0 6px 18px rgba(31, 42, 90, 0.12);
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--brand);
+      }
+      #phone {
+        position: absolute;
+        right: 84px;
+        top: 52px;
+        width: 390px;
+        height: 590px;
+        border-radius: 36px;
+        border: 9px solid #1f2a5a;
+        background: #4fa77f;
+        box-shadow: 0 24px 56px rgba(31, 42, 90, 0.28);
+        padding: 20px 18px;
+        z-index: 12;
+        transform: rotate(-1.5deg);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .photo-frame {
+        background: #fff;
+        padding: 8px;
+        border-radius: 8px;
+        box-shadow: 0 8px 18px rgba(31, 42, 90, 0.2);
+        transform: rotate(-1deg);
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 170px;
+        object-fit: cover;
+        border-radius: 4px;
+        display: block;
+      }
+      .p-card {
+        background: var(--cream);
+        border-radius: 22px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .outcome-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .o-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        background: var(--out-donate);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .o-word {
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--ink);
+      }
+      .p-btn {
+        margin-top: auto;
+        height: 48px;
+        border-radius: 999px;
+        background: var(--brand);
+        color: #fff;
+        font-size: 18px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="thumb" data-start="0" data-duration="1" data-width="1280" data-height="720">
+      <div id="left-col">
+        <div class="brand-pill">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F7A66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+            <path d="M20 4v5h-5" />
+            <path d="M9.5 14.5c0-3 2-5 5-5 0 3-2 5-5 5Z" />
+          </svg>
+          <span class="font-display">Cyclefied</span>
+        </div>
+        <h1 class="font-display">Don&rsquo;t throw<br />it yet.</h1>
+        <p class="sub">Snap a photo, get one clear answer, and find a place nearby.</p>
+        <div class="pills">
+          <span class="pill">89% Steered Away</span>
+          <span class="pill">1.92 s Median</span>
+          <span class="pill">No Accounts</span>
+        </div>
+      </div>
+
+      <div id="phone">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 18px; font-weight: 800; color: var(--ink);">&lsaquo; Back</span>
+          <div style="width: 36px; height: 36px; border-radius: 999px; background: #fff; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">1</div>
+        </div>
+        <div class="photo-frame">
+          <img src="./assets/jacket.png" alt="Black leather jacket" />
+        </div>
+        <div class="p-card">
+          <div>
+            <div style="font-size: 20px; font-weight: 800; color: var(--ink);">Black leather jacket</div>
+            <div style="font-size: 15px; font-weight: 600; color: var(--ink-muted);">Good condition, intact zippers</div>
+          </div>
+          <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand);">Best option</div>
+          <div class="outcome-row">
+            <div class="o-circle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+            </div>
+            <div class="o-word font-display">Donate</div>
+          </div>
+          <div class="p-btn">Find donation centers</div>
+        </div>
+      </div>
+
+      <div id="hills">
+        <svg viewBox="0 0 1280 180" preserveAspectRatio="xMidYMax slice" fill="none">
+          <path d="M0 70 C160 30 320 60 520 74 C720 88 900 40 1280 52 L1280 180 L0 180Z" fill="#CDEFC8" />
+          <path d="M0 108 C180 84 360 100 560 108 C780 118 1000 90 1280 98 L1280 180 L0 180Z" fill="#8FD6A0" />
+          <path d="M0 140 C200 124 420 136 640 140 C860 144 1060 128 1280 132 L1280 180 L0 180Z" fill="#4FA77F" />
+          <rect x="0" y="158" width="1280" height="22" fill="#1F5C58" />
+        </svg>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#root", { duration: 1 });
+      window.__timelines["thumb"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

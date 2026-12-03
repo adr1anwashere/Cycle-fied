@@ -8,6 +8,7 @@ import {
   LockIcon,
   MapPinIcon,
 } from "@/components/Icons";
+import { CountUpStat } from "@/components/CountUpStat";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { CreamCard } from "@/components/ui";
 import { OUTCOME_META } from "@/lib/outcomes";
@@ -42,10 +43,30 @@ const STEPS = [
 
 /** Figures from the Phase 10 evaluation recorded in NOTES.md §10. */
 const STATS = [
-  { value: "89%", label: "of recognized items steered away from the trash" },
-  { value: "87%", label: "of answers rated reasonable" },
-  { value: "1.92 s", label: "median time to an answer" },
-  { value: "5 of 5", label: "testers finished a scan without help" },
+  {
+    target: 89,
+    decimals: 0,
+    suffix: "%",
+    label: "of recognized items steered away from the trash",
+  },
+  {
+    target: 87,
+    decimals: 0,
+    suffix: "%",
+    label: "of answers rated reasonable",
+  },
+  {
+    target: 1.92,
+    decimals: 2,
+    suffix: " s",
+    label: "median time to an answer",
+  },
+  {
+    target: 5,
+    decimals: 0,
+    suffix: " of 5",
+    label: "testers finished a scan without help",
+  },
 ] as const;
 
 const LIMITS = [
@@ -142,7 +163,7 @@ export default function AboutPage() {
         </div>
 
         <div className="relative z-10 mx-auto my-auto flex w-full max-w-[680px] flex-col gap-6 px-5 py-8 md:px-7 md:py-12">
-          <div className="flex flex-col gap-1.5">
+          <div className="home-rise-1 flex flex-col gap-1.5">
             <span className="text-[12px] font-extrabold uppercase tracking-[0.07em] text-[var(--ink-muted)] md:text-[13px]">
               About
             </span>
@@ -151,7 +172,7 @@ export default function AboutPage() {
             </h1>
           </div>
 
-          <CreamCard className="flex flex-col gap-4 p-5 md:p-7">
+          <CreamCard className="home-rise-3 flex flex-col gap-4 p-5 md:p-7">
             <SectionHeading
               eyebrow="Why Cyclefied"
               title="Decisions happen in seconds"
@@ -249,10 +270,14 @@ export default function AboutPage() {
               />
               <dl className="grid grid-cols-2 gap-x-4 gap-y-4">
                 {STATS.map((stat) => (
-                  <div key={stat.value} className="flex flex-col gap-1">
+                  <div key={stat.label} className="flex flex-col gap-1">
                     <dt className="sr-only">{stat.label}</dt>
                     <dd className="font-display text-[32px] font-extrabold leading-none text-[var(--ink)] md:text-[36px]">
-                      {stat.value}
+                      <CountUpStat
+                        target={stat.target}
+                        decimals={stat.decimals}
+                        suffix={stat.suffix}
+                      />
                     </dd>
                     <dd className="text-[13px] font-semibold leading-[1.35] text-[var(--ink-muted)] md:text-[14px]">
                       {stat.label}
